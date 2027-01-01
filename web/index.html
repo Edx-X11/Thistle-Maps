@@ -13,14 +13,14 @@
 <script src="js/old.js"></script><script src="rbis/parser.js" defer></script><script src="rbis/interp.js" defer></script><script type="module" src="js/app.js"></script>
 </head>
 <body>
-<div id="map" aria-label="Map"></div>
-<div id="side">
+<main id="map" aria-label="Map"></main>
+<div id="side" role="region" aria-label="Places and directions">
   <form id="find" role="search"><button type="button" id="back" aria-label="Back" hidden></button><img src="icons/icon.svg" alt="" width="26" height="26"><input id="q" type="search" placeholder="Search for a place" aria-label="Search for a place" autocomplete="off" enterkeyhint="search" spellcheck="false"><button type="button" id="ways" aria-label="Directions" title="Directions"></button></form>
   <div id="chips" role="group" aria-label="Look for"></div>
-  <div id="guess" role="listbox" hidden></div>
+  <div id="guess" role="listbox" aria-label="Suggestions" hidden></div>
   <section id="panel" aria-live="polite"><button id="grip" aria-label="Show more or less"></button><div id="body"></div></section>
 </div>
-<div id="tools"></div>
+<div id="tools" role="region" aria-label="Map tools"></div>
 <button id="again" type="button" hidden></button>
 <button id="sky" type="button" hidden></button>
 <div id="air" hidden></div>
