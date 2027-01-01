@@ -1,0 +1,25 @@
+name: Fetch the map engine
+# Puts a fixed version of MapLibre GL JS into web/vendor, so the app never loads code from another site
+on:
+  push: { branches: [main], paths: [.github/workflows/vendor.yml] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p web/vendor /tmp/v && cd /tmp/v && npm pack maplibre-gl && tar xzf maplibre-gl-*.tgz && ls package/dist | head -40
+          cd "$GITHUB_WORKSPACE"; cp /tmp/v/package/dist/maplibre-gl.* web/vendor/ ; rm -f web/vendor/*.map web/vendor/*.d.ts; ls -la web/vendor; cp /tmp/v/package/LICENSE.txt web/vendor/maplibre-LICENSE.txt
+          node -p "JSON.stringify({ 'maplibre-gl': require('/tmp/v/package/package.json').version })" > web/vendor/versions.json
+          # a few real answers from the services, so the tests can run without them
+          mkdir -p tests/real; U='User-Agent: ThistleMaps-dev (github.com/Edx-X11/Thistle-Maps)'
+          curl -sS -H "$U" https://tiles.openfreemap.org/styles/liberty -o tests/real/liberty.json; curl -sS -H "$U" https://tiles.openfreemap.org/planet -o tests/real/planet.json
+          curl -sS -H "$U" 'https://photon.komoot.io/api/?q=kelvingrove&lat=55.86&lon=-4.25&limit=5' -o tests/real/search.json; sleep 2; curl -sS -H "$U" 'https://photon.komoot.io/reverse?lat=55.8688&lon=-4.2906' -o tests/real/reverse.json; sleep 2
+          curl -sS -H "$U" 'https://photon.komoot.io/reverse?lat=55.8688&lon=-4.2906&radius=1&limit=10&osm_tag=amenity:cafe' -o tests/real/near.json
+          curl -sS -H "$U" -G https://valhalla1.openstreetmap.de/route --data-urlencode 'json={"locations":[{"lat":55.8609,"lon":-4.2514},{"lat":55.8688,"lon":-4.2906}],"costing":"pedestrian","units":"kilometers"}' -o tests/real/route.json; sleep 2
+          curl -sS -H "$U" -G https://valhalla1.openstreetmap.de/height --data-urlencode 'json={"range":true,"shape":[{"lat":55.8609,"lon":-4.2514},{"lat":55.8688,"lon":-4.2906}]}' -o tests/real/height.json
+          t=$(node -p "JSON.parse(require('fs').readFileSync('tests/real/planet.json')).tiles[0]"); for z in '12/1999/1279' '14/7998/5117'; do curl -sS -H "$U" "$(echo "$t" | sed "s#{z}/{x}/{y}#$z#")" -o "tests/real/$(echo $z | tr / -).pbf"; done
+          curl -sSI https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/499/319.png | head -20; ls -la tests/real; head -c 600 tests/real/planet.json
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A && git diff --cached --quiet || { git commit -m "The map engine, and a few real answers for the tests"; git push; }
