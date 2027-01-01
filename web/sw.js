@@ -1,6 +1,6 @@
 /* Lets Thistle Maps open without a connection: keeps the app itself, and the letters and symbols the map has used. Map areas are kept by the app. (MIT) */
-const VERSION = '07417ea328e4';
-const FILES = ["./","app.css","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","icons/icon-mask.png","icons/icon.svg","js/aerial.js","js/app.js","js/codes.js","js/db.js","js/files.js","js/hours.js","js/kinds.js","js/lens.js","js/photos.js","js/reviews.js","js/services.js","js/style.js","js/transit.js","js/weather.js","lenses/list.js","manifest.webmanifest","rbis/interp.js","rbis/parser.js","vendor/maplibre-gl-shared.mjs","vendor/maplibre-gl-worker.mjs","vendor/maplibre-gl.css","vendor/maplibre-gl.mjs"];
+const VERSION = '339ce811ebe1';
+const FILES = ["./","app.css","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","icons/icon-mask.png","icons/icon.svg","js/aerial.js","js/app.js","js/codes.js","js/db.js","js/eyes.js","js/files.js","js/hours.js","js/kinds.js","js/lens.js","js/native.js","js/old.js","js/photos.js","js/reviews.js","js/services.js","js/style.js","js/transit.js","js/weather.js","lenses/list.js","manifest.webmanifest","rbis/interp.js","rbis/parser.js","vendor/maplibre-gl-shared.mjs","vendor/maplibre-gl-worker.mjs","vendor/maplibre-gl.css","vendor/maplibre-gl.mjs"];
 const APP = 'app-' + VERSION, BITS = 'bits';
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('app-') && x !== APP).map(x => caches.delete(x)))).then(() => self.clients.claim())));
