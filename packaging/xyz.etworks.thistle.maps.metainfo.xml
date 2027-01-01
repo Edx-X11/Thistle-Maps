@@ -6,7 +6,7 @@
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
   <developer id="xyz.etworks"><name>Maddie/Matta (E_DX)</name></developer>
-  <description><p>Search, directions on foot, by bike, by car and by public transport, live buses and trains, kinds of place with opening hours, open reviews, offline areas, thirty looks, help for colour blindness, and add-ons you write in RBIScript. Map data comes from OpenStreetMap.</p></description>
+  <description><p>Search, directions on foot, by bike, by car and by public transport, live buses and trains, kinds of place with opening hours, open reviews, offline areas, thirty-three looks, help for colour blindness, and add-ons you write in RBIScript. Map data comes from OpenStreetMap.</p></description>
   <launchable type="desktop-id">thistle-maps.desktop</launchable>
   <url type="homepage">https://github.com/Edx-X11/Thistle-Maps</url>
   <url type="bugtracker">https://github.com/Edx-X11/Thistle-Maps/issues</url>

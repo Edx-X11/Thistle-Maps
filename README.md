@@ -25,26 +25,31 @@
 - **Maps to take offline**, up to about the size of a city at a time.
 - **Measure** a walk or a field.
 - **Book a table or a room**: the place's own booking page if it has one, its phone number, or OpenTable with your time and numbers filled in. Then put it in your calendar.
-- **Thirty looks**, from Rose night to a classic map, a road atlas, high contrast and a few from code editors. You can mix your own, or have one by day and another by night. Hills and buildings in 3D if you like.
+- **Thirty-three looks**, from Rose night to a classic map, a road atlas, high contrast, four Nordic ones and a few from code editors. You can mix your own, or have one by day and another by night. Hills and buildings in 3D if you like.
 - **Colour vision help**: say whether red and green, blue and yellow, or all colours are hard to tell apart, and every look moves the ones that matter apart. Buses, trams and trains get a letter, and good and bad news get a mark.
 - **Lenses**: small [RBIScript](https://github.com/Edx-X11/RBIScript) scripts that change what the map shows. Six are included, like the weather where you tap and a pub crawl. [Write your own](docs/Lenses.md).
 
-<p align="center"><img src="docs/night.png" alt="Rose night, one of the thirty looks" width="800"></p>
+<p align="center"><img src="docs/night.png" alt="Rose night, one of the thirty-three looks" width="800"></p>
 
-## Put it on your device
+<a id="get-it"></a>
+## Get it
 
-It runs in any modern browser, and installs from there as an app of its own.
+**[Open it in your browser](https://edx-x11.github.io/Thistle-Maps/)**, or [download the app](https://github.com/Edx-X11/Thistle-Maps/releases/latest):
 
 | | |
 |---|---|
-| Android | Open it in Chrome, then Menu, Add to Home screen |
-| iPhone and iPad | Open it in Safari, then Share, Add to Home Screen |
-| Windows, Linux, macOS | In Chrome or Edge, press the install button in the address bar. In Safari: File, Add to Dock |
-| Thistle, Firefox | Keep it as a bookmark or a pinned tab |
+| Android | `.apk`, or open the website in Chrome, then Menu, Add to Home screen |
+| iPhone and iPad | Open the website in Safari, then Share, Add to Home Screen. There's an unsigned `.ipa` if you can sign apps yourself |
+| macOS, Apple silicon and Intel | `.dmg` |
+| Windows 10 and 11 | `setup.exe`, or a `.zip` that needs no installing |
+| Linux | `.deb`, `.rpm`, Arch package, `.AppImage` or `.tar.gz`, for x64 and ARM |
+| FreeBSD | `.tar.gz` |
+
+They're the same map. The website always has the newest version; the apps start faster and open `geo:` links.
 
 ## What it doesn't do
 
-There's no live traffic. How busy a place is comes from Google's own tracking, so that opens in Google Maps. Open reviews are young: many places don't have one yet. Free satellite pictures show fields and big buildings; they're only sharp close up in Austria, Belgium (Flanders), France, the Netherlands, Spain, Switzerland, most of Germany and the US. Opening hours are there when someone has added them to OpenStreetMap. Map data comes from OpenStreetMap, which is superb in some places and thin in others. If something's wrong, you can [fix it there](https://www.openstreetmap.org/fixthemap) for everyone.
+There's no live traffic. How busy a place is comes from Google's own tracking, so that opens in Google Maps. Open reviews are young: many places don't have one yet. Free satellite pictures show fields and big buildings; they're only sharp close up in the countries listed above. The UK, Ireland, Italy outside two areas, Denmark, Norway and most of Sweden don't share theirs in a way an app like this can use. Opening hours are there when someone has added them to OpenStreetMap. Map data comes from OpenStreetMap, which is superb in some places and thin in others. If something's wrong, you can [fix it there](https://www.openstreetmap.org/fixthemap) for everyone.
 
 Don't rely on it alone in the hills: take a paper map and a compass.
 

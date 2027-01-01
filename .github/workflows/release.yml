@@ -1,0 +1,29 @@
+name: Release
+# A new number in VERSION on main builds, tries and publishes every app by itself. Run it by hand to publish the number that's there
+on:
+  push: { branches: [main], paths: [VERSION] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: release }
+jobs:
+  new:
+    runs-on: ubuntu-24.04
+    outputs: { go: '${{ steps.x.outputs.go }}', v: '${{ steps.x.outputs.v }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: v=$(cat VERSION); [ -f "docs/news/$v.md" ] || { echo "docs/news/$v.md is missing"; exit 1; }; echo "v=$v" >> "$GITHUB_OUTPUT"; if gh release view "v$v" >/dev/null 2>&1; then echo "v$v is out already"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+        env: { GH_TOKEN: '${{ github.token }}' }
+  apps: { needs: new, if: needs.new.outputs.go, uses: ./.github/workflows/packages.yml, secrets: inherit }
+  publish:
+    needs: [new, apps]
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: all }
+      - run: |
+          mkdir out; for d in linux-x64 linux-arm64 windows mac iphone android freebsd; do cp -R all/$d/* out/; done; cd out; sha256sum * > SHA256SUMS; ls -l
+          gh release create "v$V" --target "$GITHUB_SHA" --title "Thistle Maps $V" --notes-file "../docs/news/$V.md" *
+        env: { GH_TOKEN: '${{ github.token }}', V: '${{ needs.new.outputs.v }}' }

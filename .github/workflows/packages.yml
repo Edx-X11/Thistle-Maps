@@ -66,12 +66,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: dist, retention-days: 14 }
   mac:
-    runs-on: macos-15
+    runs-on: macos-15-intel # these build both halves, and there's less of a queue for them
     steps:
       - uses: actions/checkout@v4
       - run: apple/mac/build.sh
-      - run: |
-          (THISTLE_MAPS_CHECK=1 "build/mac/Thistle Maps.app/Contents/MacOS/ThistleMaps" > /tmp/out 2>&1 & p=$!; for i in $(seq 240); do sleep 1; kill -0 $p 2>/dev/null || break; done; kill $p 2>/dev/null || true); tail -5 /tmp/out; node tests/check.mjs /tmp/out mac
       - uses: actions/upload-artifact@v4
         with: { name: mac, path: dist, retention-days: 14 }
   mac-intel:
@@ -82,23 +80,40 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: mac, path: p }
       - run: |
+          hdiutil attach -quiet -mountpoint /tmp/m p/*.dmg; uname -m; (THISTLE_MAPS_CHECK=1 "/tmp/m/Thistle Maps.app/Contents/MacOS/ThistleMaps" > /tmp/out 2>&1 & p=$!; for i in $(seq 240); do sleep 1; kill -0 $p 2>/dev/null || break; done; kill $p 2>/dev/null || true); tail -5 /tmp/out; node tests/check.mjs /tmp/out intel
+  mac-silicon: # an extra: GitHub doesn't always have one of these free
+    needs: mac
+    runs-on: macos-15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: mac, path: p }
+      - run: |
           hdiutil attach -quiet -mountpoint /tmp/m p/*.dmg; uname -m; (THISTLE_MAPS_CHECK=1 "/tmp/m/Thistle Maps.app/Contents/MacOS/ThistleMaps" > /tmp/out 2>&1 & p=$!; for i in $(seq 240); do sleep 1; kill -0 $p 2>/dev/null || break; done; kill $p 2>/dev/null || true); tail -5 /tmp/out; node tests/check.mjs /tmp/out mac
   iphone:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen >/dev/null 2>&1; sh packaging/web.sh apple/web; cd apple && MAPS_VERSION="$(cat ../VERSION)" xcodegen
       - run: |
           xcodebuild -quiet -project apple/ThistleMaps.xcodeproj -scheme ThistleMaps -configuration Release -sdk iphoneos -derivedDataPath build/x CODE_SIGNING_ALLOWED=NO
           mkdir -p build/ipa/Payload dist; cp -R "build/x/Build/Products/Release-iphoneos/Thistle Maps.app" build/ipa/Payload/; (cd build/ipa && zip -qry "../../dist/thistle-maps-$(cat ../../VERSION)-ios-unsigned.ipa" Payload)
+      - uses: actions/upload-artifact@v4
+        with: { name: iphone, path: dist, retention-days: 14 }
+  iphone-try: # an extra, for the same reason
+    runs-on: macos-15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen >/dev/null 2>&1; sh packaging/web.sh apple/web; cd apple && MAPS_VERSION="$(cat ../VERSION)" xcodegen
       - name: Let it look at itself on the simulator
         run: |
           xcodebuild -quiet -project apple/ThistleMaps.xcodeproj -scheme ThistleMaps -configuration Release -sdk iphonesimulator -derivedDataPath build/x CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if 'iPhone' in d['name']][-1])")
           xcrun simctl boot $id; xcrun simctl bootstatus $id -b >/dev/null; xcrun simctl install $id "build/x/Build/Products/Release-iphonesimulator/Thistle Maps.app"
-          (SIMCTL_CHILD_THISTLE_MAPS_CHECK=1 xcrun simctl launch --console-pty $id xyz.etworks.thistle.maps > /tmp/out 2>&1 & for i in $(seq 240); do sleep 1; grep -q CHECK /tmp/out && break; done); node tests/check.mjs /tmp/out ios
-      - uses: actions/upload-artifact@v4
-        with: { name: iphone, path: dist, retention-days: 14 }
+          SIMCTL_CHILD_THISTLE_MAPS_CHECK=1 xcrun simctl launch $id xyz.etworks.thistle.maps; f="$(xcrun simctl get_app_container $id xyz.etworks.thistle.maps data)/Documents/check.txt"; for i in $(seq 240); do sleep 1; if grep -q CHECK "$f" 2>/dev/null; then break; fi; done
+          cat "$f" || xcrun simctl spawn $id log show --last 5m --predicate 'process == "ThistleMaps" OR process == "Thistle Maps"' --style compact | tail -40; for r in $(ls -t ~/Library/Logs/DiagnosticReports/*WebKit* 2>/dev/null | head -2); do echo "== $r"; tail -n +2 "$r" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('exception'),d.get('termination'),d.get('asi')); t=d['threads'][d.get('faultingThread',0)]; [print(d['usedImages'][f['imageIndex']].get('name'),f.get('symbol')) for f in t['frames'][:25]]"; done; node tests/check.mjs "$f" ios
   android:
     runs-on: ubuntu-24.04
     steps:
