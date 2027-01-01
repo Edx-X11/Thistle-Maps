@@ -36,7 +36,7 @@ static class Program {
             }
             try { CoreWebView2Environment.GetAvailableBrowserVersionString(); }
             catch (Exception) {
-                if (MessageBox.Show("Thistle Maps draws with Microsoft's WebView2, which this PC doesn't have. Get it from Microsoft?", "Thistle Maps", MessageBoxButtons.YesNo) == DialogResult.Yes) MapWindow.Leave("https://developer.microsoft.com/microsoft-edge/webview2/consumer/");
+                if (MessageBox.Show("Thistle Maps draws with Microsoft's WebView2, which this PC doesn't have. Get it from Microsoft?", "Thistle Maps", MessageBoxButtons.YesNo) == DialogResult.Yes) MapWindow.Out("https://developer.microsoft.com/microsoft-edge/webview2/consumer/");
                 return;
             }
             var f = new MapWindow(link);
@@ -87,8 +87,8 @@ sealed class MapWindow : Form {
         c.Settings.IsStatusBarEnabled = false;
         c.Settings.IsPasswordAutosaveEnabled = false;
         c.Settings.IsGeneralAutofillEnabled = false;
-        c.NewWindowRequested += delegate(object o, CoreWebView2NewWindowRequestedEventArgs e) { e.Handled = true; Leave(e.Uri); };
-        c.NavigationStarting += delegate(object o, CoreWebView2NavigationStartingEventArgs e) { if (!e.Uri.StartsWith(Home) && !e.Uri.StartsWith("about:")) { e.Cancel = true; Leave(e.Uri); } };
+        c.NewWindowRequested += delegate(object o, CoreWebView2NewWindowRequestedEventArgs e) { e.Handled = true; Out(e.Uri); };
+        c.NavigationStarting += delegate(object o, CoreWebView2NavigationStartingEventArgs e) { if (!e.Uri.StartsWith(Home) && !e.Uri.StartsWith("about:")) { e.Cancel = true; Out(e.Uri); } };
         c.PermissionRequested += delegate(object o, CoreWebView2PermissionRequestedEventArgs e) { // Windows' own location setting still decides
             bool mine = e.Uri.StartsWith(Home) && (e.PermissionKind == CoreWebView2PermissionKind.Geolocation || e.PermissionKind == CoreWebView2PermissionKind.ClipboardRead);
             e.State = mine ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
@@ -97,7 +97,7 @@ sealed class MapWindow : Form {
         c.Navigate(Home);
     }
 
-    public static void Leave(string u) { if (u.StartsWith("https:") || u.StartsWith("http:") || u.StartsWith("tel:")) try { Process.Start(new ProcessStartInfo(u) { UseShellExecute = true }); } catch (Exception) { } }
+    public static void Out(string u) { if (u.StartsWith("https:") || u.StartsWith("http:") || u.StartsWith("tel:")) try { Process.Start(new ProcessStartInfo(u) { UseShellExecute = true }); } catch (Exception) { } }
     void Hear(Dictionary<string, object> o) { if (web.CoreWebView2 != null) web.CoreWebView2.ExecuteScriptAsync("globalThis.ThistleShell && ThistleShell.hear(" + json.Serialize(o) + ")"); }
     public void Place(string link) { if (ready) Hear(new Dictionary<string, object> { { "op", "open" }, { "link", link } }); else waiting = link; }
 
@@ -107,7 +107,7 @@ sealed class MapWindow : Form {
                 ready = true;
                 if (!string.IsNullOrEmpty(waiting)) Place(waiting);
                 waiting = "";
-                if (Environment.GetEnvironmentVariable("THISTLE_MAPS_CHECK") != null) Hear(new Dictionary<string, object> { { "op", "check" } });
+                if (Environment.GetEnvironmentVariable("THISTLE_MAPS_CHECK") != null) { File.WriteAllText(Environment.GetEnvironmentVariable("THISTLE_MAPS_CHECK"), "It opened"); Hear(new Dictionary<string, object> { { "op", "check" } }); }
                 break;
             case "check": File.WriteAllText(Environment.GetEnvironmentVariable("THISTLE_MAPS_CHECK"), "CHECK " + m["text"]); Close(); break;
             case "theme":

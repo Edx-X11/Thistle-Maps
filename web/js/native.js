@@ -1,5 +1,5 @@
 /* What Thistle Maps asks of the app it's wrapped in (Android, iPhone, Mac, Windows, Linux). In a plain browser none of this does anything. (MIT) */
-const m = /ThistleMaps\/([\d.]+) \((\w+)\)/.exec(navigator.userAgent), g = globalThis;
+const m = /ThistleMaps\/([\d.]+) \((\w+)/.exec(navigator.userAgent), g = globalThis;
 const way = !m ? null : g.ThistleAndroid ? s => g.ThistleAndroid.post(s) : g.chrome && g.chrome.webview ? s => g.chrome.webview.postMessage(s) : g.webkit && g.webkit.messageHandlers && g.webkit.messageHandlers.shell ? s => g.webkit.messageHandlers.shell.postMessage(s) : null;
 export const shell = way ? { version: m[1], on: m[2], post: o => way(JSON.stringify(o)) } : null, SITE = 'https://edx-x11.github.io/Thistle-Maps/', is = (...k) => !!shell && k.includes(shell.on);
 const ears = {}; export const hear = (op, f) => { ears[op] = f; }; if (shell) g.ThistleShell = { hear: o => { const f = ears[o.op]; return f ? f(o) : null; } };

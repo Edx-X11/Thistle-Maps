@@ -152,7 +152,7 @@ static void start(GApplication *a, gpointer x) {
   webkit_user_content_manager_register_script_message_handler(m, "shell");
   web = WEBKIT_WEB_VIEW(g_object_new(WEBKIT_TYPE_WEB_VIEW, "web-context", c, "user-content-manager", m, NULL));
   WebKitSettings *o = webkit_web_view_get_settings(web);
-  char *ua = g_strconcat(webkit_settings_get_user_agent(o), " ThistleMaps/" VERSION " (linux) +https://github.com/Edx-X11/Thistle-Maps", NULL);
+  char *ua = g_strconcat(webkit_settings_get_user_agent(o), " ThistleMaps/" VERSION " (linux; +https://github.com/Edx-X11/Thistle-Maps)", NULL);
   g_object_set(o, "user-agent", ua, "enable-webgl", TRUE, "enable-developer-extras", FALSE, "hardware-acceleration-policy", WEBKIT_HARDWARE_ACCELERATION_POLICY_ALWAYS, "enable-write-console-messages-to-stdout", g_getenv("THISTLE_MAPS_CHECK") != NULL, NULL);
   g_free(ua);
   GdkRGBA bg = {.086, .047, .071, 1};

@@ -3,7 +3,9 @@ import WebKit
 
 /// Thistle Maps for iPhone and iPad.
 @main struct Maps: App {
-    @State private var page = Page("ios"), dark = true, back = Color(red: 0.086, green: 0.047, blue: 0.071)
+    @State private var page = Page("ios")
+    @State private var dark = true
+    @State private var back = Color(red: 0.086, green: 0.047, blue: 0.071)
     var body: some Scene {
         WindowGroup {
             Web(page: page).ignoresSafeArea().background(back.ignoresSafeArea()).preferredColorScheme(dark ? .dark : .light)

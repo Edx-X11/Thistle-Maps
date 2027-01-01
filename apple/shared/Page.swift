@@ -37,7 +37,7 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
     init(_ system: String) {
         let c = WKWebViewConfiguration(), v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
         c.setURLSchemeHandler(Files(), forURLScheme: "thistlemaps")
-        c.applicationNameForUserAgent = "ThistleMaps/\(v) (\(system)) +https://github.com/Edx-X11/Thistle-Maps"
+        c.applicationNameForUserAgent = "ThistleMaps/\(v) (\(system); +https://github.com/Edx-X11/Thistle-Maps)"
         #if os(iOS)
         c.allowsInlineMediaPlayback = true
         c.dataDetectorTypes = []
