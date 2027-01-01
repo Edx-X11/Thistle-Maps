@@ -15,3 +15,4 @@ await step('cafés are found', async () => { await p.goto('about:blank'); await 
 await step('slopes are shaded', async () => { const r = p.waitForResponse(x => /terrarium/.test(x.url()) && x.ok(), { timeout: 30000 }); await p.click('#tools [aria-label="Map look"]'); await p.click('.sw:has-text("Shades the slopes")'); await r; });
 await step('the weather lens', async () => { await p.click('#body .row:has-text("Lenses")'); await p.click('.sw:has-text("Weather here")'); await p.mouse.click(900, 620); await p.waitForFunction(() => /Now -?\d/.test(document.querySelector('#lens').textContent), null, { timeout: 20000 }); return text('#lens'); });
 await b.close(); process.exit(bad ? 1 : 0);
+// Last checked against the real services: 1 January 2027

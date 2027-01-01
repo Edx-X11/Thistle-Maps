@@ -27,6 +27,8 @@ export const near = async (tags, at, km) => places(await ask('search', `/reverse
 
 // ---- ways to get there (Valhalla)
 export function decode(s, k = 1e6) { const out = []; let i = 0, a = 0, o = 0; const n = () => { let r = 0, b, sh = 0; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; }; while (i < s.length) { a += n(); o += n(); out.push([o / k, a / k]); } return out; }
+/** The same, the other way: short enough to fit in an address. */
+export function encode(line, k = 1e6) { let a = 0, o = 0, s = ''; const n = v => { v = v < 0 ? ~(v << 1) : v << 1; while (v >= 32) { s += String.fromCharCode((32 | v & 31) + 63); v >>= 5; } s += String.fromCharCode(v + 63); }; for (const [lon, lat] of line) { const A = Math.round(lat * k), O = Math.round(lon * k); n(A - a); n(O - o); a = A; o = O; } return s; }
 const q = o => encodeURIComponent(JSON.stringify(o)), FAIL = { 442: 'There\'s no way between those places that way.', 171: 'One of those places isn\'t near a road or path.', 154: 'That\'s too far for this way of travelling.', 150: 'That\'s too many stops.' };
 const trip = t => { const line = [], steps = []; for (const l of t.legs) { const at = line.length, pts = decode(l.shape); line.push(...pts); for (const m of l.maneuvers) steps.push({ text: m.instruction, say: m.verbal_pre_transition_instruction || m.instruction, type: m.type, metres: m.length * 1000, seconds: m.time, from: at + m.begin_shape_index, to: at + m.end_shape_index }); } return { line, steps, metres: t.summary.length * 1000, seconds: t.summary.time, toll: !!t.summary.has_toll, ferry: !!t.summary.has_ferry }; };
 export async function route(stops, mode, o = {}) {
@@ -35,5 +37,5 @@ export async function route(stops, mode, o = {}) {
   catch (e) { throw FAIL[e.code] ? new Error(FAIL[e.code]) : e; }
 }
 /** How high the ground is along a line: [[metres along, height], …]. */
-export async function heights(line) { const k = Math.max(1, Math.ceil(line.length / 250)), pts = line.filter((_, i) => i % k === 0 || i === line.length - 1); const j = await ask('route', '/height?json=' + q({ range: true, shape: pts.map(([lon, lat]) => ({ lat: +lat.toFixed(5), lon: +lon.toFixed(5) })) }), 1100); return (j.range_height || []).filter(x => x[1] !== null); }
+export async function heights(line) { const k = Math.max(1, Math.ceil(line.length / 250)), pts = line.filter((_, i) => i % k === 0 || i === line.length - 1); const j = await ask('route', '/height?json=' + q({ range: true, encoded_polyline: encode(pts) }), 1100); return (j.range_height || []).filter(x => x[1] !== null); }
 export const reach = (p, mode, mins) => ask('route', '/isochrone?json=' + q({ locations: [{ lat: p.lat, lon: p.lon }], costing: { walk: 'pedestrian', bike: 'bicycle', drive: 'auto' }[mode], contours: mins.map(time => ({ time })), polygons: true, denoise: .3 }), 1100);
