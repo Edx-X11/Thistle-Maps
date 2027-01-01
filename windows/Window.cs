@@ -61,6 +61,7 @@ sealed class MapWindow : Form {
     string waiting;
     bool ready;
 
+    static readonly Dictionary<string, string> Types = new Dictionary<string, string> { { ".html", "text/html" }, { ".js", "text/javascript" }, { ".mjs", "text/javascript" }, { ".css", "text/css" }, { ".svg", "image/svg+xml" }, { ".png", "image/png" } };
     static readonly string check = Environment.GetEnvironmentVariable("THISTLE_MAPS_CHECK"); // the tests: what happened goes in this file
     static void Note(string s) { if (check != null) File.AppendAllText(check, s + "\n"); }
 
@@ -85,7 +86,14 @@ sealed class MapWindow : Form {
             await web.EnsureCoreWebView2Async(env);
         } catch (Exception e) { Note(e.ToString()); MessageBox.Show(this, e.Message, "Thistle Maps couldn't open its window"); Close(); return; }
         CoreWebView2 c = web.CoreWebView2;
-        c.SetVirtualHostNameToFolderMapping("maps.thistle.example", Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "web"), CoreWebView2HostResourceAccessKind.DenyCors);
+        string root = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "web") + "\\";
+        c.AddWebResourceRequestedFilter(Home + "*", CoreWebView2WebResourceContext.All);
+        c.WebResourceRequested += delegate(object o, CoreWebView2WebResourceRequestedEventArgs e) { // the page's own files, handed over from the folder
+            string path = Uri.UnescapeDataString(new Uri(e.Request.Uri).AbsolutePath).TrimStart('/'), f = Path.GetFullPath(Path.Combine(root, path == "" ? "index.html" : path)), kind;
+            bool have = f.StartsWith(root, StringComparison.OrdinalIgnoreCase) && File.Exists(f);
+            if (!Types.TryGetValue(Path.GetExtension(f).ToLowerInvariant(), out kind)) kind = "application/octet-stream";
+            e.Response = env.CreateWebResourceResponse(have ? new MemoryStream(File.ReadAllBytes(f)) : null, have ? 200 : 404, have ? "OK" : "Not Found", "Content-Type: " + kind + "\r\nCache-Control: no-cache\r\nAccess-Control-Allow-Origin: *");
+        };
         c.Settings.UserAgent += " ThistleMaps/" + v + " (windows) +https://github.com/Edx-X11/Thistle-Maps";
         c.Settings.AreDevToolsEnabled = false;
         c.Settings.IsStatusBarEnabled = false;

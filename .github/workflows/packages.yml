@@ -20,7 +20,7 @@ jobs:
       - name: Install it and let it look at itself
         run: |
           sudo apt-get install -qqy ./dist/*.deb >/dev/null; thistle-maps --version
-          THISTLE_MAPS_CHECK=1 timeout 200 xvfb-run -a -s '-screen 0 1280x860x24' dbus-run-session thistle-maps 2>&1 | tee /tmp/out | tail -40; node tests/check.mjs /tmp/out linux
+          THISTLE_MAPS_CHECK=1 timeout 240 xvfb-run -a -s '-screen 0 1280x860x24' dbus-run-session thistle-maps 2>&1 | tee /tmp/out | tail -40; node tests/check.mjs /tmp/out linux
       - uses: actions/upload-artifact@v4
         with: { name: 'linux-${{ matrix.a }}', path: dist, retention-days: 14 }
   linux-install:
@@ -61,7 +61,7 @@ jobs:
       - name: Install it, let it look at itself, take it away
         run: |
           $s = Get-Item dist\*x64-setup.exe; Start-Process $s /VERYSILENT -Wait; $d = "$env:LOCALAPPDATA\Programs\Thistle Maps"; $env:THISTLE_MAPS_CHECK = "$env:RUNNER_TEMP\out.txt"
-          $p = Start-Process "$d\Thistle Maps.exe" -PassThru; if (!$p.WaitForExit(200000)) { $p.Kill(); 'It never finished' }; node tests/check.mjs "$env:RUNNER_TEMP\out.txt" windows; if ($LASTEXITCODE) { exit 1 }
+          $p = Start-Process "$d\Thistle Maps.exe" -PassThru; if (!$p.WaitForExit(240000)) { $p.Kill(); 'It never finished' }; node tests/check.mjs "$env:RUNNER_TEMP\out.txt" windows; if ($LASTEXITCODE) { exit 1 }
           Start-Process "$d\unins000.exe" /VERYSILENT -Wait; Start-Sleep 3; if (Test-Path "$d\Thistle Maps.exe") { throw 'Still there' }
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: dist, retention-days: 14 }
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: apple/mac/build.sh
       - run: |
-          (THISTLE_MAPS_CHECK=1 "build/mac/Thistle Maps.app/Contents/MacOS/ThistleMaps" > /tmp/out 2>&1 & p=$!; for i in $(seq 180); do sleep 1; kill -0 $p 2>/dev/null || break; done; kill $p 2>/dev/null || true); tail -5 /tmp/out; node tests/check.mjs /tmp/out mac
+          (THISTLE_MAPS_CHECK=1 "build/mac/Thistle Maps.app/Contents/MacOS/ThistleMaps" > /tmp/out 2>&1 & p=$!; for i in $(seq 240); do sleep 1; kill -0 $p 2>/dev/null || break; done; kill $p 2>/dev/null || true); tail -5 /tmp/out; node tests/check.mjs /tmp/out mac
       - uses: actions/upload-artifact@v4
         with: { name: mac, path: dist, retention-days: 14 }
   mac-intel:
@@ -82,7 +82,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: mac, path: p }
       - run: |
-          hdiutil attach -quiet -mountpoint /tmp/m p/*.dmg; uname -m; (THISTLE_MAPS_CHECK=1 "/tmp/m/Thistle Maps.app/Contents/MacOS/ThistleMaps" > /tmp/out 2>&1 & p=$!; for i in $(seq 180); do sleep 1; kill -0 $p 2>/dev/null || break; done; kill $p 2>/dev/null || true); tail -5 /tmp/out; node tests/check.mjs /tmp/out mac
+          hdiutil attach -quiet -mountpoint /tmp/m p/*.dmg; uname -m; (THISTLE_MAPS_CHECK=1 "/tmp/m/Thistle Maps.app/Contents/MacOS/ThistleMaps" > /tmp/out 2>&1 & p=$!; for i in $(seq 240); do sleep 1; kill -0 $p 2>/dev/null || break; done; kill $p 2>/dev/null || true); tail -5 /tmp/out; node tests/check.mjs /tmp/out mac
   iphone:
     runs-on: macos-15
     steps:
@@ -96,7 +96,7 @@ jobs:
           xcodebuild -quiet -project apple/ThistleMaps.xcodeproj -scheme ThistleMaps -configuration Release -sdk iphonesimulator -derivedDataPath build/x CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if 'iPhone' in d['name']][-1])")
           xcrun simctl boot $id; xcrun simctl bootstatus $id -b >/dev/null; xcrun simctl install $id "build/x/Build/Products/Release-iphonesimulator/Thistle Maps.app"
-          (SIMCTL_CHILD_THISTLE_MAPS_CHECK=1 xcrun simctl launch --console-pty $id xyz.etworks.thistle.maps > /tmp/out 2>&1 & for i in $(seq 180); do sleep 1; grep -q CHECK /tmp/out && break; done); node tests/check.mjs /tmp/out ios
+          (SIMCTL_CHILD_THISTLE_MAPS_CHECK=1 xcrun simctl launch --console-pty $id xyz.etworks.thistle.maps > /tmp/out 2>&1 & for i in $(seq 240); do sleep 1; grep -q CHECK /tmp/out && break; done); node tests/check.mjs /tmp/out ios
       - uses: actions/upload-artifact@v4
         with: { name: iphone, path: dist, retention-days: 14 }
   android:

@@ -15,7 +15,7 @@
 - **Reviews anyone can read and write**, with no account, from [Mangrove](https://mangrove.reviews), an open collection shared with other apps. Stars show in lists too.
 - **About a place**: opening hours, phone, website, and the first lines of its Wikipedia page.
 - **The weather in the corner**, with the next day and week a press away. It's the same forecast as [EDX Live Weather](https://github.com/Edx-X11/E_DX-s-weather-script).
-- **Satellite**, with sharper aerial photos where a country shares its own.
+- **Satellite**, with sharp aerial photos where a country shares its own: Austria, Belgium, Czechia, Estonia, Finland, France, most of Germany, Luxembourg, the Netherlands, Poland, mainland Portugal, Slovenia, Spain, Switzerland and the United States, and the cities of Bologna, Gothenburg and Stockholm.
 - **Live buses, trains, trams and ferries** moving on the map, departures with delays at every stop. Tap one to see its whole route, its next stop and every stop after, or follow it along. There are also directions by public transport, wherever [Transitous](https://transitous.org) has the timetables.
 - **Street photos** from [Panoramax](https://panoramax.fr), and one press to Google Street View when there aren't any.
 - **Search** for places and addresses, or paste coordinates, a Plus Code, an OS grid reference, or a link from Google Maps, Apple Maps or OpenStreetMap.
