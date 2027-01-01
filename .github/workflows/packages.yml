@@ -82,7 +82,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: mac, path: p }
       - run: |
-          hdiutil attach -quiet -mountpoint /tmp/m p/*.dmg; uname -m; (THISTLE_MAPS_CHECK=1 "/tmp/m/Thistle Maps.app/Contents/MacOS/ThistleMaps" > /tmp/out 2>&1 & p=$!; for i in $(seq 240); do sleep 1; kill -0 $p 2>/dev/null || break; done; kill $p 2>/dev/null || true); tail -5 /tmp/out; node tests/check.mjs /tmp/out mac
+          hdiutil attach -quiet -mountpoint /tmp/m p/*.dmg; uname -m; (THISTLE_MAPS_CHECK=1 "/tmp/m/Thistle Maps.app/Contents/MacOS/ThistleMaps" > /tmp/out 2>&1 & p=$!; for i in $(seq 240); do sleep 1; kill -0 $p 2>/dev/null || break; done; kill $p 2>/dev/null || true); tail -5 /tmp/out; node tests/check.mjs /tmp/out intel
   iphone:
     runs-on: macos-15
     steps:
