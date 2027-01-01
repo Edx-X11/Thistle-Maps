@@ -7,12 +7,16 @@ Some things can't be done on your device, so it asks free public services. Like 
 | When you | It asks | And sends |
 |---|---|---|
 | Move the map | [OpenFreeMap](https://openfreemap.org) | Which squares of map to draw |
-| Search, drop a pin, or look for cafés | [Photon](https://photon.komoot.io), by komoot | Your words, and about where the map is (to within 100 metres or so). For a pin, the exact spot |
+| Look for a kind of place, or open a place | [Overpass](https://overpass-api.de) | The kind, and the edges of the map to within 100 metres or so. For a place, its OpenStreetMap number |
+| Switch on satellite | [EOX](https://maps.eox.at), and the mapping office of the country you're looking at | Which squares to show |
+| Open street photos | [Panoramax](https://panoramax.fr) | The spot you picked |
+| Press Google Street View | Google, in a new tab | The spot you picked |
+| Search or drop a pin | [Photon](https://photon.komoot.io), by komoot | Your words, and about where the map is (to within 100 metres or so). For a pin, the exact spot |
 | Ask for directions, hills on a way, or how far you can get | [Valhalla](https://valhalla1.openstreetmap.de), by FOSSGIS | The places on your route |
 | Switch on hills | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), on Amazon | Which squares of land to shade |
 | Use a lens that names a site | That site | Whatever the lens says |
 
-Where you are is only used when you press the location button, choose **Where you are**, or press **Go**. It goes nowhere unless you ask for directions from there.
+Where you are is only used when you've allowed it in your browser: to start the map there, when you press the location button, search for something near me, choose **Where you are**, or press **Go**. It goes nowhere unless you ask for directions from there.
 
 A shared link keeps the place after the `#`, which browsers don't send to the website.
 
@@ -27,4 +31,7 @@ These are shared by everybody and mostly run on donations. Thistle Maps asks one
 - Map: an OpenFreeMap-style server with `/planet`, `/fonts` and `/sprites/ofm_f384`
 - Search: Photon
 - Directions: Valhalla
+- Kinds of place: Overpass
+- Street photos: Panoramax
+- Satellite: any address with `{z}`, `{x}` and `{y}` in it, with your own key if it needs one
 - Hills: Terrarium tiles at `/{z}/{x}/{y}.png`

@@ -1,6 +1,6 @@
 /* The free services Thistle Maps asks, and only when you do something that needs them. Every address can be changed in Settings. (MIT) */
 import { small } from './db.js';
-export const SERVERS = { tiles: 'https://tiles.openfreemap.org', search: 'https://photon.komoot.io', route: 'https://valhalla1.openstreetmap.de', hills: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium' };
+export const SERVERS = { tiles: 'https://tiles.openfreemap.org', search: 'https://photon.komoot.io', route: 'https://valhalla1.openstreetmap.de', hills: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium', info: 'https://overpass-api.de/api/interpreter', photos: 'https://api.panoramax.xyz', sat: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg' };
 export const server = k => (small.get('servers', {})[k] || SERVERS[k]).replace(/\/+$/, '');
 const last = {}, wait = ms => new Promise(r => setTimeout(r, ms));
 /** One question at a time for each service, a second or so apart: they're shared by everybody. */
@@ -16,7 +16,7 @@ const SAY = { bus_stop: 'Bus stop', tram_stop: 'Tram stop', fast_food: 'Takeaway
 export const kind = (k, v) => { const s = SAY[v] ?? (v === 'yes' ? k : v); return s ? (s[0].toUpperCase() + s.slice(1)).replace(/_/g, ' ') : k ? (k[0].toUpperCase() + k.slice(1)).replace(/_/g, ' ') : ''; };
 export function place(f) {
   const p = f.properties, [lon, lat] = f.geometry.coordinates, street = [p.housenumber, p.street].filter(Boolean).join(' '), town = p.city || p.town || p.village || p.locality || p.county, name = p.name || street || town || 'Somewhere';
-  const e = p.extent; return { lat, lon, name, kind: kind(p.osm_key, p.osm_value), address: [...new Set([street, p.district !== town ? p.district : '', town, p.postcode, p.state, p.country].filter(x => x && x !== name))].join(', '), box: e && [[e[0], e[3]], [e[2], e[1]]], osm: p.osm_id ? `${{ N: 'node', W: 'way', R: 'relation' }[p.osm_type]}/${p.osm_id}` : null };
+  const e = p.extent; return { lat, lon, name, kind: kind(p.osm_key, p.osm_value), address: [...new Set([street, p.district !== town ? p.district : '', town, p.postcode, p.state, p.country].filter(x => x && x !== name))].join(', '), box: e && [[e[0], e[3]], [e[2], e[1]]], cc: p.countrycode, osm: p.osm_id ? `${{ N: 'node', W: 'way', R: 'relation' }[p.osm_type]}/${p.osm_id}` : null };
 }
 const tongue = () => { const l = (navigator.language || 'en').slice(0, 2); return ['en', 'de', 'fr'].includes(l) ? '&lang=' + l : ''; };
 const places = j => (j.features || []).map(place);
@@ -24,6 +24,15 @@ export const search = async (q, near, signal) => places(await ask('search', `/ap
 export const whats = async (lat, lon) => places(await ask('search', `/reverse?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}&limit=1${tongue()}`, 1000))[0] || null;
 /** Things of one kind close by. `tags` are OpenStreetMap tags, like "amenity:cafe". */
 export const near = async (tags, at, km) => places(await ask('search', `/reverse?lat=${at.lat.toFixed(5)}&lon=${at.lon.toFixed(5)}&radius=${Math.min(20, Math.max(.3, km)).toFixed(1)}&limit=40&distance_sort=true${tags.map(t => '&osm_tag=' + encodeURIComponent(t)).join('')}${tongue()}`, 1000)).filter(p => p.name);
+
+// ---- what OpenStreetMap knows about places (Overpass)
+const TYPES = ['amenity', 'shop', 'tourism', 'leisure', 'historic', 'healthcare', 'craft', 'office', 'railway', 'highway', 'natural', 'emergency'];
+const spot = e => { const t = e.tags || {}, c = e.center || e, k = TYPES.find(x => t[x] && t[x] !== 'yes') || TYPES.find(x => t[x]), what = k ? kind(k, t[k]) : ''; return c.lat === undefined ? null : { lat: c.lat, lon: c.lon, name: t['name:en'] || t.name || t.brand || t.operator || what || 'Somewhere', kind: what, unnamed: !t.name, address: [[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:city'], t['addr:postcode']].filter(Boolean).join(', '), cc: t['addr:country'], osm: `${e.type}/${e.id}`, tags: t }; };
+const over = (body, signal) => { const stop = AbortSignal.timeout(20000); return ask('info', '?data=' + encodeURIComponent(body), 1000, signal ? AbortSignal.any([signal, stop]) : stop); };
+/** Every place that fits one of these filters inside a box [west, south, east, north]. */
+export async function inBox(filters, b, signal) { const j = await over(`[out:json][timeout:15][bbox:${[b[1], b[0], b[3], b[2]].map(x => x.toFixed(3)).join(',')}];(${filters.map(f => `nwr${f};`).join('')});out center tags 250;`, signal); if (!j.elements.length && /timed out|runtime error/i.test(j.remark || '')) throw new Error('That was too much to look through. Zoom in and try again.'); const seen = new Set(); return j.elements.map(spot).filter(p => { if (!p) return false; const k = p.name + p.lat.toFixed(3) + p.lon.toFixed(3); if (!p.unnamed && seen.has(k)) return false; seen.add(k); return true; }); }
+/** More about one place, from its OpenStreetMap number such as "node/123". */
+export async function about(osm) { const [t, id] = osm.split('/'); if (!/^(node|way|relation)$/.test(t) || !/^\d+$/.test(id)) return null; const j = await over(`[out:json][timeout:10];${t}(${id});out center tags;`); return j.elements[0] ? spot(j.elements[0]) : null; }
 
 // ---- ways to get there (Valhalla)
 export function decode(s, k = 1e6) { const out = []; let i = 0, a = 0, o = 0; const n = () => { let r = 0, b, sh = 0; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; }; while (i < s.length) { a += n(); o += n(); out.push([o / k, a / k]); } return out; }
