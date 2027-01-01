@@ -125,7 +125,14 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
         case "ready":
             ready = true
             if let w = waiting { waiting = nil; open(w) }
-            if ProcessInfo.processInfo.environment["THISTLE_MAPS_CHECK"] != nil { note("ready"); hear(["op": "check"]) }
+            if ProcessInfo.processInfo.environment["THISTLE_MAPS_CHECK"] != nil {
+                note("ready")
+                #if targetEnvironment(simulator)
+                hear(["op": "check", "still": true]) // the simulator's pretend graphics card stops when a city is drawn
+                #else
+                hear(["op": "check"])
+                #endif
+            }
         case "note": note(b["text"] as? String ?? "")
         case "check":
             note("CHECK \(b["text"] as? String ?? "")")
