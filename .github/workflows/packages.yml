@@ -1,7 +1,7 @@
 name: Apps
 # Builds every download, and tries each one on the system it's for
 on:
-  push: { branches-ignore: [main] }
+  push: { branches-ignore: [main, aerial] }
   workflow_call:
     secrets: { ANDROID_KEYSTORE_BASE64: { required: false }, ANDROID_KEYSTORE_PASSWORD: { required: false }, ANDROID_KEY_ALIAS: { required: false } }
   workflow_dispatch:

@@ -1,0 +1,205 @@
+[
+{
+"n": "Wallonia",
+"lat": 50.467,
+"lon": 4.867,
+"u": [
+"https://geoservices.wallonie.be/arcgis/services/IMAGERIE/ORTHO_LAST/MapServer/WmsServer?LAYERS=0&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://geoservices.wallonie.be/arcgis/rest/services/IMAGERIE/ORTHO_LAST/MapServer/export?bbox={b}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image"
+]
+},
+{
+"n": "Brussels",
+"lat": 50.847,
+"lon": 4.352,
+"u": [
+"https://geoservices-grid.irisnet.be/geoserver/urbisgrid/ows?LAYERS=Ortho&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://geoservices-urbis.irisnet.be/geoserver/urbisgrid/ows?LAYERS=Ortho&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "Czechia",
+"lat": 50.087,
+"lon": 14.421,
+"u": [
+"https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?LAYERS=0&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}",
+"https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export?bbox={b}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image"
+]
+},
+{
+"n": "MV",
+"lat": 54.09,
+"lon": 12.13,
+"u": [
+"https://www.geodaten-mv.de/dienste/adv_dop?LAYERS=mv_dop&FORMAT=image/png&TRANSPARENT=TRUE&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "RP",
+"lat": 49.99,
+"lon": 8.27,
+"u": [
+"https://geo4.service24.rlp.de/wms/rp_dop20.fcgi?LAYERS=rp_dop20&FORMAT=image/png&TRANSPARENT=TRUE&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "Saarland",
+"lat": 49.235,
+"lon": 6.995,
+"u": [
+"https://geoportal.saarland.de/freewms/truedop?LAYERS=sl_dop20_rgb&FORMAT=image/png&TRANSPARENT=TRUE&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "Bavaria",
+"lat": 48.137,
+"lon": 11.575,
+"u": [
+"https://geoservices.bayern.de/od/wms/dop/v1/dop20?LAYERS=by_dop20c&FORMAT=image/png&TRANSPARENT=TRUE&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://geoservices.bayern.de/od/wms/dop/v1/dop40?LAYERS=by_dop40c&FORMAT=image/png&TRANSPARENT=TRUE&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://wmtsod1.bayernwolke.de/wmts/by_dop/smerc/{z}/{x}/{y}"
+]
+},
+{
+"n": "SH",
+"lat": 54.323,
+"lon": 10.135,
+"u": [
+"https://dienste.gdi-sh.de/WMS_SH_DOP20col_OpenGBD?LAYERS=sh_dop20_rgb&FORMAT=image/png&TRANSPARENT=TRUE&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://dienste.gdi-sh.de/WMS_SH_MD_DOP?LAYERS=sh_dop20_rgb&FORMAT=image/png&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "Bremen",
+"lat": 53.079,
+"lon": 8.807,
+"u": [
+"https://opendata.lgln.niedersachsen.de/doorman/noauth/dop_wms?LAYERS=ni_dop20&FORMAT=image/png&TRANSPARENT=TRUE&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://geodienste.bremen.de/wms_dop20_2023?LAYERS=DOP20_2023_HB&FORMAT=image/png&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "Estonia",
+"lat": 59.437,
+"lon": 24.745,
+"u": [
+"https://kaart.maaamet.ee/wms/alus-geo?LAYERS=of10000&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://tiles.maaamet.ee/tm/tms/1.0.0/foto@GMC/{z}/{x}/{-y}.png"
+]
+},
+{
+"n": "Finland",
+"lat": 60.17,
+"lon": 24.94,
+"u": [
+"https://tiles.kartat.kapsi.fi/ortokuva?FORMAT=image/jpeg&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&STYLES=&SRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&LAYERS=ortokuva",
+"https://tiles.kartat.kapsi.fi/ortokuva/{z}/{x}/{y}.jpg"
+]
+},
+{
+"n": "Croatia",
+"lat": 45.813,
+"lon": 15.977,
+"u": [
+"https://geoportal.dgu.hr/services/inspire/orthophoto_2023_2024/ows?LAYERS=OI.OrthoimageCoverage&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "Luxembourg",
+"lat": 49.61,
+"lon": 6.13,
+"u": [
+"https://wmts.geoportail.lu/opendata/wmts/ortho_latest/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+"https://wmts1.geoportail.lu/opendata/wmts/ortho_latest/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+"https://wmts.geoportail.lu/opendata/wmts/ortho_2025_winter/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg"
+]
+},
+{
+"n": "Poland",
+"lat": 52.23,
+"lon": 21.01,
+"u": [
+"https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&tileMatrixSet=EPSG:3857&tileMatrix=EPSG:3857:{z}&tileRow={y}&tileCol={x}"
+]
+},
+{
+"n": "Portugal",
+"lat": 38.713,
+"lon": -9.139,
+"u": [
+"https://cartografia.dgterritorio.gov.pt/wms/ortos2025?LAYERS=Ortos2025-RGB&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://ortos.dgterritorio.gov.pt/wms/ortosat2023?LAYERS=ortoSat2023-CorVerdadeira&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://cartografia.dgterritorio.gov.pt/wms/ortos2018?LAYERS=Ortos2018-RGB&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "South Tyrol",
+"lat": 46.498,
+"lon": 11.354,
+"u": [
+"https://geoservices.buergernetz.bz.it/mapproxy/p_bz-Orthoimagery/wms?LAYERS=Aerial-2023-RGB&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "Bologna",
+"lat": 44.494,
+"lon": 11.343,
+"u": [
+"https://sitmappe.comune.bologna.it/tms/tileserver/Ortofoto2026/{z}/{x}/{y}.png"
+]
+},
+{
+"n": "Gothenburg",
+"lat": 57.707,
+"lon": 11.967,
+"u": [
+"https://opengeodata.goteborg.se/services/ortofoto/wms/v1?LAYERS=orto&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=raster"
+]
+},
+{
+"n": "Stockholm",
+"lat": 59.329,
+"lon": 18.068,
+"u": [
+"https://openmap.stockholm.se/bios/wms/app/baggis/web/WMS_STHLM_ORTOFOTO_2018?FORMAT=image/png&TRANSPARENT=TRUE&VERSION=1.1.1&SERVICE=WMS&REQUEST=GetMap&LAYERS=p_1003070&STYLES=&SRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}"
+]
+},
+{
+"n": "Slovakia",
+"lat": 48.144,
+"lon": 17.11,
+"u": [
+"https://zbgisws.skgeodesy.sk/zbgis_ortofoto_wmts/service.svc/get?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=zbgis_ortofoto&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=default028mm&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}",
+"https://zbgisws.skgeodesy.sk/zbgis_ortofoto_wms/service.svc/get?LAYERS=1&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://zbgis.skgeodesy.sk/arcgis/rest/services/ORTOFOTO/MapServer/export?bbox={b}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image"
+]
+},
+{
+"n": "Slovenia",
+"lat": 46.051,
+"lon": 14.506,
+"u": [
+"https://storitve.eprostor.gov.si/ows-pub-wms/SI.GURS.ZPDZ/ows?LAYERS=DOF025&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://ipi.eprostor.gov.si/wms-si-gurs-dts/wms?LAYERS=SI.GURS.ZPDZ:DOF025&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES=",
+"https://storitve.eprostor.gov.si/ows-pub-wms/wms?LAYERS=SI.GURS.ZPDZ:DOF025&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+},
+{
+"n": "Lithuania",
+"lat": 54.687,
+"lon": 25.28,
+"u": [
+"https://www.geoportal.lt/arcgis/rest/services/NZT/ORT10LT_Web_Mercator_100/MapServer/tile/{z}/{y}/{x}",
+"https://www.geoportal.lt/mapproxy/nzt_ort10lt_recent_public/export?bbox={b}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image"
+]
+},
+{
+"n": "Hamburg (again)",
+"lat": 53.55,
+"lon": 9.99,
+"u": [
+"https://geodienste.hamburg.de/wms_dop_zeitreihe_unbelaubt?LAYERS=dop_zeitreihe_unbelaubt&FORMAT=image/jpeg&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}&STYLES="
+]
+}
+]
