@@ -25,11 +25,11 @@
 - **Maps to take offline**, up to about the size of a city at a time.
 - **Measure** a walk or a field.
 - **Book a table or a room**: the place's own booking page if it has one, its phone number, or OpenTable with your time and numbers filled in. Then put it in your calendar.
-- **Thirty looks**, from Rose night to a classic map, a road atlas, high contrast and a few from code editors. You can mix your own, or have one by day and another by night. Hills and buildings in 3D if you like.
+- **Thirty-three looks**, from Rose night to a classic map, a road atlas, high contrast, four Nordic ones and a few from code editors. You can mix your own, or have one by day and another by night. Hills and buildings in 3D if you like.
 - **Colour vision help**: say whether red and green, blue and yellow, or all colours are hard to tell apart, and every look moves the ones that matter apart. Buses, trams and trains get a letter, and good and bad news get a mark.
 - **Lenses**: small [RBIScript](https://github.com/Edx-X11/RBIScript) scripts that change what the map shows. Six are included, like the weather where you tap and a pub crawl. [Write your own](docs/Lenses.md).
 
-<p align="center"><img src="docs/night.png" alt="Rose night, one of the thirty looks" width="800"></p>
+<p align="center"><img src="docs/night.png" alt="Rose night, one of the thirty-three looks" width="800"></p>
 
 <a id="get-it"></a>
 ## Get it
