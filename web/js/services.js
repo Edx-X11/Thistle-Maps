@@ -1,6 +1,6 @@
 /* The free services Thistle Maps asks, and only when you do something that needs them. Every address can be changed in Settings. (MIT) */
 import { small } from './db.js';
-export const SERVERS = { tiles: 'https://tiles.openfreemap.org', search: 'https://photon.komoot.io', route: 'https://valhalla1.openstreetmap.de', hills: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium', info: 'https://overpass.private.coffee/api/interpreter', photos: 'https://api.panoramax.xyz', transit: 'https://api.transitous.org', sat: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg' };
+export const SERVERS = { tiles: 'https://tiles.openfreemap.org', search: 'https://photon.komoot.io', route: 'https://valhalla1.openstreetmap.de', hills: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium', info: 'https://overpass.private.coffee/api/interpreter', photos: 'https://api.panoramax.xyz', transit: 'https://api.transitous.org', reviews: 'https://api.mangrove.reviews', weather: 'https://api.open-meteo.com', sat: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg' };
 export const server = k => (small.get('servers', {})[k] || SERVERS[k]).replace(/\/+$/, '');
 const last = {}, wait = ms => new Promise(r => setTimeout(r, ms));
 /** One question at a time for each service, a second or so apart: they're shared by everybody. */
@@ -16,7 +16,7 @@ const SAY = { bus_stop: 'Bus stop', tram_stop: 'Tram stop', fast_food: 'Takeaway
 export const kind = (k, v) => { const s = SAY[v] ?? (v === 'yes' ? k : v); return s ? (s[0].toUpperCase() + s.slice(1)).replace(/_/g, ' ') : k ? (k[0].toUpperCase() + k.slice(1)).replace(/_/g, ' ') : ''; };
 export function place(f) {
   const p = f.properties, [lon, lat] = f.geometry.coordinates, street = [p.housenumber, p.street].filter(Boolean).join(' '), town = p.city || p.town || p.village || p.locality || p.county, name = p.name || street || town || 'Somewhere';
-  const e = p.extent; return { lat, lon, name, kind: kind(p.osm_key, p.osm_value), address: [...new Set([street, p.district !== town ? p.district : '', town, p.postcode, p.state, p.country].filter(x => x && x !== name))].join(', '), box: e && [[e[0], e[3]], [e[2], e[1]]], cc: p.countrycode, osm: p.osm_id ? `${{ N: 'node', W: 'way', R: 'relation' }[p.osm_type]}/${p.osm_id}` : null };
+  const e = p.extent; return { lat, lon, name, kind: kind(p.osm_key, p.osm_value), address: [...new Set([street, p.district !== town ? p.district : '', town, p.postcode, p.state, p.country].filter(x => x && x !== name))].join(', '), box: e && [[e[0], e[3]], [e[2], e[1]]], cc: p.countrycode, town: p.city || p.town || p.village || p.locality || p.county || p.state || '', osm: p.osm_id ? `${{ N: 'node', W: 'way', R: 'relation' }[p.osm_type]}/${p.osm_id}` : null };
 }
 const tongue = () => { const l = (navigator.language || 'en').slice(0, 2); return ['en', 'de', 'fr'].includes(l) ? '&lang=' + l : ''; };
 const places = j => (j.features || []).map(place);
