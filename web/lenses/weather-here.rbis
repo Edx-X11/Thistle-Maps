@@ -1,0 +1,31 @@
+// @name Weather here
+// @description Tap anywhere for the weather there now and tomorrow. Data from Open-Meteo
+// @net api.open-meteo.com
+
+fn words(code) {
+    if code == 0 { return "clear sky" }
+    if code <= 2 { return "some cloud" }
+    if code == 3 { return "cloudy" }
+    if code <= 48 { return "fog" }
+    if code <= 57 { return "drizzle" }
+    if code <= 67 { return "rain" }
+    if code <= 77 { return "snow" }
+    if code <= 82 { return "showers" }
+    if code <= 86 { return "snow showers" }
+    return "thunder"
+}
+
+map.on("click") { |p|
+    map.clear()
+    let answer = http.get("https://api.open-meteo.com/v1/forecast", query: {
+        latitude: p.lat, longitude: p.lon, timezone: "auto", forecast_days: 2,
+        current: "temperature_2m,weather_code,wind_speed_10m",
+        daily: "temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max"
+    }).json()
+    let now = answer.current
+    let day = answer.daily
+    map.label(p, "{now.temperature_2m}°  {words(now.weather_code)}")
+    map.panel("Now {now.temperature_2m}°, {words(now.weather_code)}, wind {now.wind_speed_10m} km/h\nTomorrow {day.temperature_2m_min[1]}° to {day.temperature_2m_max[1]}°, {words(day.weather_code[1])}, {day.precipitation_probability_max[1]}% chance of rain\n\nWeather data by Open-Meteo.com")
+}
+
+map.panel("Tap the map for the weather there.")

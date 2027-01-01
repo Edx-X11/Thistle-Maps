@@ -1,0 +1,11 @@
+// @name Codes on tap
+// @description Tap anywhere for its Plus Code, grid reference and geohash
+
+map.on("click") { |p|
+    map.clear()
+    map.pin(p, map.code(p))
+    let grid = map.code(p, "osgrid")
+    let lines = ["Plus Code  {map.code(p)}", "Geohash  {map.code(p, "geohash")}", "Maidenhead  {map.code(p, "maidenhead")}"]
+    if grid != null { lines.push("OS grid  {grid}") }
+    map.panel(lines.join("\n"))
+}

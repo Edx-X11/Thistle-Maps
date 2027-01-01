@@ -1,0 +1,8 @@
+// @name Quiet map
+// @description Just land, water and the big roads. Good for thinking, or for a picture
+
+map.hide("shops")
+map.hide("paths")
+map.hide("buildings")
+map.hide("rails")
+map.paint("water", "#5f8fa8")

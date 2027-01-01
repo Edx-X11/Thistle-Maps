@@ -1,0 +1,8 @@
+/* What Thistle Maps keeps, all of it on this device: small things in localStorage, map areas and tracks in IndexedDB. (MIT) */
+const open = new Promise((ok, no) => { let r; try { r = indexedDB.open('thistle-maps', 1); } catch (e) { return no(e); } r.onupgradeneeded = () => { r.result.createObjectStore('tiles'); r.result.createObjectStore('kv'); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); open.catch(() => {});
+const run = async (store, mode, f) => { const db = await open; return new Promise((ok, no) => { const t = db.transaction(store, mode), q = f(t.objectStore(store)); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); };
+export const tiles = { get: k => run('tiles', 'readonly', s => s.get(k)), put: (k, v) => run('tiles', 'readwrite', s => s.put(v, k)), drop: ks => run('tiles', 'readwrite', s => { for (const k of ks) s.delete(k); }), keys: () => run('tiles', 'readonly', s => s.getAllKeys()) };
+export const kv = { get: k => run('kv', 'readonly', s => s.get(k)), set: (k, v) => run('kv', 'readwrite', s => s.put(v, k)), drop: k => run('kv', 'readwrite', s => s.delete(k)) };
+export const forget = async () => { try { localStorage.clear(); } catch { /* not allowed here */ } await run('tiles', 'readwrite', s => s.clear()).catch(() => {}); await run('kv', 'readwrite', s => s.clear()).catch(() => {}); };
+const mem = {};
+export const small = { get(k, d) { try { const v = localStorage.getItem('tm.' + k); return v === null ? k in mem ? mem[k] : d : JSON.parse(v); } catch { return k in mem ? mem[k] : d; } }, set(k, v) { mem[k] = v; try { localStorage.setItem('tm.' + k, JSON.stringify(v)); return true; } catch { return false; } } };

@@ -1,0 +1,14 @@
+// @name Walking rings
+// @description Tap anywhere to see about how far 5, 10 and 15 minutes' walk is, as the crow flies
+
+var drawn = []
+
+map.on("click") { |p|
+    for ring in drawn { ring.remove() }
+    drawn = []
+    for minutes in [15, 10, 5] {
+        // a steady walk is about 80 metres a minute
+        drawn.push(map.circle(p, minutes * 80, color: "#8fd6a5", opacity: 0.12))
+        drawn.push(map.label(map.along(p, minutes * 80, 0), "{minutes} min"))
+    }
+}

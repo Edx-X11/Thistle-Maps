@@ -1,0 +1,19 @@
+// @name Somewhere to sit down
+// @description Marks benches, shelters, picnic spots, drinking water and toilets when you're zoomed in
+
+let kinds = {bench: "#8fd6a5", shelter: "#e0d08f", picnic_site: "#8fd6a5", drinking_water: "#8fb7e0", toilets: "#c9a3e0"}
+
+fn look() {
+    map.clear()
+    var found = 0
+    for kind, color in kinds {
+        for spot in map.find(kind) {
+            map.pin(spot, spot.name, color: color)
+            found += 1
+        }
+    }
+    map.panel(map.zoom < 14 ? "Zoom in to look for benches and toilets." : "{found} found here.")
+}
+
+look()
+map.on("move") { look() }

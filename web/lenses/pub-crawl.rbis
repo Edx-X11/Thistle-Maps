@@ -1,0 +1,41 @@
+// @name Pub crawl
+// @description Joins up the pubs on the map, nearest first. Zoom in to a few streets
+
+fn crawl() {
+    map.clear()
+    if map.zoom < 14 {
+        map.panel("Zoom in to see the pubs.")
+        return
+    }
+    let left = map.find("pub", "bar")
+    if len(left) == 0 {
+        map.panel("No pubs here. Sorry!")
+        return
+    }
+
+    // start nearest the middle, then always go to the nearest one left, up to eight
+    var here = map.center
+    let walk = []
+    while len(left) > 0 and len(walk) < 8 {
+        var best = left[0]
+        for pub in left {
+            if map.distance(here, pub) < map.distance(here, best) { best = pub }
+        }
+        walk.push(best)
+        left.remove(best)
+        here = best
+    }
+
+    if len(walk) > 1 { map.line(walk, color: "#f0a359", width: 4, dashed: true) }
+    var n = 1
+    let names = []
+    for pub in walk {
+        map.pin(pub, "{n}. {pub.name}", color: "#f0a359")
+        names.push("{n}. {pub.name}")
+        n += 1
+    }
+    map.panel(names.join("\n"))
+}
+
+crawl()
+map.on("move") { crawl() }

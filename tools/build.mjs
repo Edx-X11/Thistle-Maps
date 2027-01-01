@@ -1,0 +1,9 @@
+// Puts the lenses into one file the app can load, and the list of files the app keeps for offline use. Run after changing web/.
+import fs from 'fs'; import path from 'path'; import { createHash } from 'crypto';
+const web = path.resolve(import.meta.dirname, '../web'), check = process.argv.includes('--check'); let bad = 0;
+const put = (f, s) => { const p = path.join(web, f); if (check) { if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== s) { console.log(`${f} is out of date: run node tools/build.mjs`); bad = 1; } } else fs.writeFileSync(p, s); };
+const order = ['weather-here', 'walk-rings', 'pub-crawl', 'sit-down', 'codes-on-tap', 'quiet-map'], lens = fs.readdirSync(web + '/lenses').filter(f => f.endsWith('.rbis')).map(f => f.slice(0, -5)).sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99 || a.localeCompare(b));
+put('lenses/list.js', '// Made by tools/build.mjs from the .rbis files next to it.\nexport const LENSES = ' + JSON.stringify(lens.map(id => { const code = fs.readFileSync(`${web}/lenses/${id}.rbis`, 'utf8'); return { id, name: /@name\s+(.*)/.exec(code)[1].trim(), code }; }), null, 1) + ';\n');
+const files = fs.readdirSync(web, { recursive: true }).filter(f => fs.statSync(path.join(web, f)).isFile() && !/^(sw\.js|wiki|guide|icons\/card)|\.rbis$|LICENSE|versions\.json|^CNAME$/.test(f)).map(f => f.split(path.sep).join('/')).sort();
+const mark = createHash('sha256'); for (const f of files) mark.update(f).update(f === 'lenses/list.js' && check ? fs.readFileSync(path.join(web, f)) : fs.readFileSync(path.join(web, f)));
+const sw = fs.readFileSync(web + '/sw.js', 'utf8').replace(/^const VERSION = .*$/m, `const VERSION = '${mark.digest('hex').slice(0, 12)}';`).replace(/^const FILES = .*$/m, `const FILES = ${JSON.stringify(['./', ...files.filter(f => f !== 'index.html')])};`); put('sw.js', sw); process.exit(bad);
