@@ -1,6 +1,6 @@
 /* The free services Thistle Maps asks, and only when you do something that needs them. Every address can be changed in Settings. (MIT) */
 import { small } from './db.js';
-export const SERVERS = { tiles: 'https://tiles.openfreemap.org', search: 'https://photon.komoot.io', route: 'https://valhalla1.openstreetmap.de', hills: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium', info: 'https://overpass-api.de/api/interpreter', photos: 'https://api.panoramax.xyz', sat: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg' };
+export const SERVERS = { tiles: 'https://tiles.openfreemap.org', search: 'https://photon.komoot.io', route: 'https://valhalla1.openstreetmap.de', hills: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium', info: 'https://overpass.private.coffee/api/interpreter', photos: 'https://api.panoramax.xyz', sat: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg' };
 export const server = k => (small.get('servers', {})[k] || SERVERS[k]).replace(/\/+$/, '');
 const last = {}, wait = ms => new Promise(r => setTimeout(r, ms));
 /** One question at a time for each service, a second or so apart: they're shared by everybody. */

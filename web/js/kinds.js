@@ -20,7 +20,10 @@ const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, 
 export function match(text) {
   let t = plain(text); const me = /\b(near|around|close to) (me|here)\b|\bnearby\b/.test(t); t = t.replace(/\b(near|around|close to) (me|here)\b|\bnearby\b|\b(closest|nearest|find|open now)\b/g, ' ').replace(/\s+/g, ' ').trim(); if (t.length < 3) return { kinds: [], me, words: t };
   const score = k => { let b = 0; for (const w of [k.name, ...k.words].map(plain)) { const a = one(t), c = one(w); b = Math.max(b, t === w || a === c ? 4 : w.startsWith(t) ? 3 : t.length > 3 && w.split(' ').some(x => x.startsWith(a)) ? 2 : 0); } return b; };
-  return { kinds: KINDS.map(k => [score(k), k]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => Object.assign(Object.create(x[1]), { exact: x[0] === 4 })), me, words: t };
+  const best = x => { t = x; return Math.max(0, ...KINDS.map(score)); }, whole = t; let town = ''; // "cocktail bars in Glasgow", "sushi partick"
+  if (best(whole) < 4) { const in1 = /^(.+?) (?:in|near|around|at) (.+)$/.exec(whole); if (in1 && best(in1[1]) === 4) town = in1[2]; else { const w = whole.split(' '); for (let i = w.length - 1; i > 0 && !town; i--) if (best(w.slice(0, i).join(' ')) === 4) town = w.slice(i).join(' '); } if (!town) t = whole; }
+  if (town) { const i = plain(text).indexOf(town); town = text.trim().length === plain(text).length ? text.trim().slice(i) : town; }
+  return { town, kinds: KINDS.map(k => [score(k), k]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => Object.assign(Object.create(x[1]), { exact: x[0] === 4 })), me, words: t };
 }
 /** A kind made from someone's own words: places with that in their name, or that OpenStreetMap calls that. */
 export function anything(words) { const w = plain(words).slice(0, 40).replace(/[+&]/g, '.'), v = one(w).replace(/ /g, '[_ ]'); return { name: words[0].toUpperCase() + words.slice(1), icon: 'pin', words: [], find: [`["name"~"${w}",i][~"^(amenity|shop|leisure|tourism|craft|office|healthcare|club)$"~"."]`, `[~"^(amenity|shop|leisure|tourism|craft|healthcare|sport|cuisine|office|historic)$"~"${v}",i]`] }; }

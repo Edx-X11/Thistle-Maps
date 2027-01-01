@@ -1,5 +1,5 @@
 /* Lets Thistle Maps open without a connection: keeps the app itself, and the letters and symbols the map has used. Map areas are kept by the app. (MIT) */
-const VERSION = '229832c3ef5b';
+const VERSION = '192e901644a0';
 const FILES = ["./","app.css","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","icons/icon-mask.png","icons/icon.svg","js/aerial.js","js/app.js","js/codes.js","js/db.js","js/files.js","js/hours.js","js/kinds.js","js/lens.js","js/photos.js","js/services.js","js/style.js","lenses/list.js","manifest.webmanifest","rbis/interp.js","rbis/parser.js","vendor/maplibre-gl-shared.mjs","vendor/maplibre-gl-worker.mjs","vendor/maplibre-gl.css","vendor/maplibre-gl.mjs"];
 const APP = 'app-' + VERSION, BITS = 'bits';
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
