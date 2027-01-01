@@ -1,3 +1,63 @@
-# Thistle Maps
+<p align="center"><img src="web/icons/icon-192.png" alt="Thistle Maps icon" width="96"></p>
 
-First version on its way.
+<h1 align="center">Thistle Maps</h1>
+
+<p align="center">A free map with no account, no adverts and nobody following you.<br>Part of the <a href="https://github.com/Edx-X11/Thistle">Thistle</a> family, themed with <a href="https://github.com/Edx-X11/E_DX-Rose">E_DX Rose</a>.</p>
+
+<p align="center"><a href="https://edx-x11.github.io/Thistle-Maps/"><b>Open Thistle Maps</b></a> · <a href="docs/Lenses.md">Write a lens</a> · <a href="docs/Servers.md">Servers and privacy</a></p>
+
+<p align="center"><img src="docs/directions.png" alt="Walking directions across Glasgow" width="800"></p>
+
+## What it does
+
+- **Search** for places and addresses, or paste coordinates, a Plus Code, an OS grid reference, or a link from Google Maps, Apple Maps or OpenStreetMap.
+- **Directions** on foot, by bike or by car, with stops on the way, a hill profile, and spoken turns as you go.
+- **How far you can get** in 10 minutes to an hour from anywhere.
+- **Your places** in lists with notes. They stay on your device, and go in and out as GPX, KML or GeoJSON.
+- **Maps to take offline**, up to about the size of a city at a time.
+- **Measure** a walk or a field.
+- **Four looks**: Rose night, Rose day, Glen and Ink, with hills and buildings in 3D if you like.
+- **Lenses**: small [RBIScript](https://github.com/Edx-X11/RBIScript) scripts that change what the map shows. Six are included, like the weather where you tap and a pub crawl. [Write your own](docs/Lenses.md).
+
+<p align="center"><img src="docs/night.png" alt="Rose night, one of the four looks" width="800"></p>
+
+## Put it on your device
+
+It runs in any modern browser, and installs from there as an app of its own.
+
+| | |
+|---|---|
+| Android | Open it in Chrome, then Menu, Add to Home screen |
+| iPhone and iPad | Open it in Safari, then Share, Add to Home Screen |
+| Windows, Linux, macOS | In Chrome or Edge, press the install button in the address bar. In Safari: File, Add to Dock |
+| Thistle, Firefox | Keep it as a bookmark or a pinned tab |
+
+## What it doesn't do
+
+There's no live traffic, no street photos and no opening hours or reviews yet. Bus and train times aren't in the directions. Map data comes from OpenStreetMap, which is superb in some places and thin in others. If something's wrong, you can [fix it there](https://www.openstreetmap.org/fixthemap) for everyone.
+
+Don't rely on it alone in the hills: take a paper map and a compass.
+
+## Working on it
+
+There's nothing to install or build. Serve the `web` folder and open it:
+
+```
+python3 -m http.server -d web 8000
+```
+
+After changing anything in `web`, run `node tools/build.mjs`, which packs the lenses and the offline file list. The tests are `node tests/codes.mjs` and `node tests/browser.mjs` (needs Playwright).
+
+| Folder | What's in it |
+|---|---|
+| `web/js` | The app. `style.js` draws the map, `services.js` asks the servers, `lens.js` runs lenses, `codes.js` does the place codes |
+| `web/lenses` | The lenses that come with it |
+| `web/rbis` | RBIScript for browsers, shared with Thistle |
+| `web/vendor` | [MapLibre GL JS](https://maplibre.org/), fetched by a workflow |
+| `tests/real` | Real answers from the services, so tests run without them |
+
+## Thanks
+
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Map tiles by [OpenFreeMap](https://openfreemap.org), in the [OpenMapTiles](https://openmaptiles.org/) layout. Search by [Photon](https://photon.komoot.io). Directions by [Valhalla](https://valhalla.github.io/valhalla/), run by [FOSSGIS](https://www.fossgis.de/). Hills from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Please [support OpenFreeMap](https://openfreemap.org) and [OpenStreetMap](https://supporting.openstreetmap.org/) if you can.
+
+MIT licence. MapLibre GL JS has [its own](web/vendor/maplibre-LICENSE.txt).
