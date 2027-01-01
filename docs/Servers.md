@@ -20,6 +20,7 @@ Some things can't be done on your device, so it asks free public services. Like 
 | Search or drop a pin | [Photon](https://photon.komoot.io), by komoot | Your words, and about where the map is (to within 100 metres or so). For a pin, the exact spot |
 | Ask for directions, hills on a way, or how far you can get | [Valhalla](https://valhalla1.openstreetmap.de), by FOSSGIS | The places on your route |
 | Switch on hills | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), on Amazon | Which squares of land to shade |
+| Press **Look on OpenTable** | [OpenTable](https://www.opentable.com), in your browser | The place's name and spot, the time, and how many of you |
 | Use a lens that names a site | That site | Whatever the lens says |
 
 Where you are is only used when you've allowed it in your browser: to start the map there, when you press the location button, search for something near me, choose **Where you are**, or press **Go**. It goes nowhere unless you ask for directions from there.

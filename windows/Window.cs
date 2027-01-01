@@ -61,6 +61,9 @@ sealed class MapWindow : Form {
     string waiting;
     bool ready;
 
+    static readonly string check = Environment.GetEnvironmentVariable("THISTLE_MAPS_CHECK"); // the tests: what happened goes in this file
+    static void Note(string s) { if (check != null) File.AppendAllText(check, s + "\n"); }
+
     public MapWindow(string link) {
         waiting = link;
         Text = "Thistle Maps";
@@ -76,10 +79,11 @@ sealed class MapWindow : Form {
 
     async Task Open() {
         string v = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
+        CoreWebView2Environment env;
         try {
-            var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Thistle Maps"), null);
+            env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Thistle Maps"), null);
             await web.EnsureCoreWebView2Async(env);
-        } catch (Exception e) { MessageBox.Show(this, e.Message, "Thistle Maps couldn't open its window"); Close(); return; }
+        } catch (Exception e) { Note(e.ToString()); MessageBox.Show(this, e.Message, "Thistle Maps couldn't open its window"); Close(); return; }
         CoreWebView2 c = web.CoreWebView2;
         c.SetVirtualHostNameToFolderMapping("maps.thistle.example", Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "web"), CoreWebView2HostResourceAccessKind.DenyCors);
         c.Settings.UserAgent += " ThistleMaps/" + v + " (windows) +https://github.com/Edx-X11/Thistle-Maps";
@@ -94,6 +98,9 @@ sealed class MapWindow : Form {
             e.State = mine ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
         };
         c.WebMessageReceived += delegate(object o, CoreWebView2WebMessageReceivedEventArgs e) { if (e.Source.StartsWith(Home)) Said(json.Deserialize<Dictionary<string, object>>(e.TryGetWebMessageAsString())); };
+        c.NavigationCompleted += delegate(object o, CoreWebView2NavigationCompletedEventArgs e) { Note("The page loaded: " + e.IsSuccess + " " + e.WebErrorStatus + " " + c.Settings.UserAgent); };
+        c.ProcessFailed += delegate(object o, CoreWebView2ProcessFailedEventArgs e) { Note("Stopped: " + e.ProcessFailedKind); };
+        Note("WebView2 " + env.BrowserVersionString);
         c.Navigate(Home);
     }
 
@@ -107,9 +114,9 @@ sealed class MapWindow : Form {
                 ready = true;
                 if (!string.IsNullOrEmpty(waiting)) Place(waiting);
                 waiting = "";
-                if (Environment.GetEnvironmentVariable("THISTLE_MAPS_CHECK") != null) { File.WriteAllText(Environment.GetEnvironmentVariable("THISTLE_MAPS_CHECK"), "It opened"); Hear(new Dictionary<string, object> { { "op", "check" } }); }
+                if (check != null) { Note("The page is ready"); Hear(new Dictionary<string, object> { { "op", "check" } }); }
                 break;
-            case "check": File.WriteAllText(Environment.GetEnvironmentVariable("THISTLE_MAPS_CHECK"), "CHECK " + m["text"]); Close(); break;
+            case "check": Note("CHECK " + m["text"]); Close(); break;
             case "theme":
                 BackColor = ColorTranslator.FromHtml((string)m["bg"]);
                 int dark = (bool)m["dark"] ? 1 : 0;
