@@ -53,6 +53,14 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
         web.load(URLRequest(url: URL(string: Page.home)!))
     }
 
+    /// For the tests: says what happened, and keeps it where they can read it.
+    private func note(_ s: String) {
+        FileHandle.standardError.write(Data((s + "\n").utf8))
+        #if os(iOS)
+        let f = URL.documentsDirectory.appendingPathComponent("check.txt"), old = (try? String(contentsOf: f, encoding: .utf8)) ?? ""
+        try? (old + s + "\n").write(to: f, atomically: true, encoding: .utf8)
+        #endif
+    }
     func hear(_ o: [String: Any], _ done: ((Any?) -> Void)? = nil) {
         guard let d = try? JSONSerialization.data(withJSONObject: o), let s = String(data: d, encoding: .utf8) else { return }
         web.evaluateJavaScript("globalThis.ThistleShell ? ThistleShell.hear(\(s)) : false") { r, _ in done?(r) }
@@ -117,9 +125,9 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
         case "ready":
             ready = true
             if let w = waiting { waiting = nil; open(w) }
-            if ProcessInfo.processInfo.environment["THISTLE_MAPS_CHECK"] != nil { hear(["op": "check"]) }
+            if ProcessInfo.processInfo.environment["THISTLE_MAPS_CHECK"] != nil { note("ready"); hear(["op": "check"]) }
         case "check":
-            FileHandle.standardError.write(Data("CHECK \(b["text"] as? String ?? "")\n".utf8))
+            note("CHECK \(b["text"] as? String ?? "")")
             #if os(macOS)
             exit(0)
             #endif
