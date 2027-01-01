@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>xyz.etworks.thistle.maps</id>
+  <name>Thistle Maps</name>
+  <summary>A free map with no account and no adverts</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="xyz.etworks"><name>Maddie/Matta (E_DX)</name></developer>
+  <description><p>Search, directions on foot, by bike, by car and by public transport, live buses and trains, kinds of place with opening hours, open reviews, offline areas, thirty looks, help for colour blindness, and add-ons you write in RBIScript. Map data comes from OpenStreetMap.</p></description>
+  <launchable type="desktop-id">thistle-maps.desktop</launchable>
+  <url type="homepage">https://github.com/Edx-X11/Thistle-Maps</url>
+  <url type="bugtracker">https://github.com/Edx-X11/Thistle-Maps/issues</url>
+  <provides><binary>thistle-maps</binary></provides>
+  <content_rating type="oars-1.1"><content_attribute id="social-info">moderate</content_attribute></content_rating>
+  <releases><release version="0.1.0" date="2027-01-01"/></releases>
+</component>

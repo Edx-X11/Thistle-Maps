@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Thistle Maps</string><key>CFBundleDisplayName</key><string>Thistle Maps</string><key>CFBundleIdentifier</key><string>xyz.etworks.thistle.maps</string>
+<key>CFBundleExecutable</key><string>ThistleMaps</string><key>CFBundleIconFile</key><string>thistle-maps</string><key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>VERSION</string><key>CFBundleVersion</key><string>VERSION</string><key>LSMinimumSystemVersion</key><string>MINIMUM</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.navigation</string><key>NSHighResolutionCapable</key><true/><key>NSHumanReadableCopyright</key><string>Made by Maddie/Matta (E_DX). MIT licence.</string>
+<key>NSLocationUsageDescription</key><string>To show where you are, and what's near you. It's only used when you ask.</string><key>NSLocationWhenInUseUsageDescription</key><string>To show where you are, and what's near you. It's only used when you ask.</string>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>Place</string><key>CFBundleTypeRole</key><string>Viewer</string><key>CFBundleURLSchemes</key><array><string>geo</string></array></dict></array>
+</dict></plist>

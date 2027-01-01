@@ -1,0 +1,30 @@
+# Makes the .deb, .rpm and Arch packages (https://nfpm.goreleaser.com)
+name: thistle-maps
+arch: "${ARCH}"
+platform: linux
+version: "${VERSION}"
+section: utils
+priority: optional
+maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+description: |
+  A free map with no account and no adverts.
+  Search, directions, live buses and trains, offline areas and RBIScript
+  add-ons, with map data from OpenStreetMap.
+vendor: E_DX
+homepage: https://github.com/Edx-X11/Thistle-Maps
+license: MIT
+contents:
+  - { src: build/linux/thistle-maps, dst: /usr/bin/thistle-maps, file_info: { mode: 0755 } }
+  - { src: build/linux/web, dst: /usr/share/thistle-maps/web, type: tree }
+  - { src: packaging/thistle-maps.desktop, dst: /usr/share/applications/thistle-maps.desktop }
+  - { src: packaging/xyz.etworks.thistle.maps.metainfo.xml, dst: /usr/share/metainfo/xyz.etworks.thistle.maps.metainfo.xml }
+  - { src: packaging/thistle-maps.svg, dst: /usr/share/icons/hicolor/scalable/apps/thistle-maps.svg }
+  - { src: packaging/icons/48.png, dst: /usr/share/icons/hicolor/48x48/apps/thistle-maps.png }
+  - { src: packaging/icons/128.png, dst: /usr/share/icons/hicolor/128x128/apps/thistle-maps.png }
+  - { src: packaging/icons/256.png, dst: /usr/share/icons/hicolor/256x256/apps/thistle-maps.png }
+  - { src: LICENSE, dst: /usr/share/doc/thistle-maps/copyright }
+overrides:
+  deb: { depends: [libgtk-3-0t64 | libgtk-3-0, libwebkit2gtk-4.1-0], recommends: [geoclue-2.0, xdg-utils] }
+  rpm: { depends: [gtk3, "libwebkit2gtk-4.1.so.0()(64bit)"], recommends: [geoclue2, xdg-utils] }
+  archlinux: { depends: [gtk3, webkit2gtk-4.1], recommends: [] }
+archlinux: { packager: "Maddie/Matta (E_DX)" }

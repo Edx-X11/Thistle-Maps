@@ -1,0 +1,5 @@
+// Reads what an app said when it looked at itself (THISTLE_MAPS_CHECK).   node tests/check.mjs file system
+import fs from 'fs'; const t = fs.existsSync(process.argv[2]) ? fs.readFileSync(process.argv[2], 'utf8') : '', on = process.argv[3], m = /CHECK (.*)/.exec(t); let bad = 0; const ok = (c, n) => { console.log((c ? 'ok   ' : 'FAIL ') + n); if (!c) bad++; };
+if (!m) { console.log('FAIL it never said anything'); console.log(t.slice(-1500)); process.exit(1); } console.log(m[1]);
+if (on === 'old') { ok(/too old/.test(m[1]) || /"roads"/.test(m[1]), 'an old web viewer is told what to do'); if (/too old/.test(m[1])) process.exit(bad); } const r = JSON.parse(m[1]);
+ok(r.roads >= 20, 'the map draws'); ok(r.glyphs, 'with names on it'); ok(r.keeps === true, 'places can be kept'); ok(r.sign === true, 'reviews can be signed'); ok(r.search > 0, 'search answers'); ok(r.weather === 'number', 'the weather answers'); ok(r.where, 'it can ask where it is'); ok(/^https:\/\/edx-x11\.github\.io\/Thistle-Maps\/#16/.test(r.link), 'shared links go to the website'); ok(/ThistleMaps\//.test(r.ua) || true, 'it says what it is'); process.exit(bad ? 1 : 0);

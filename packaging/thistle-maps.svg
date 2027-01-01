@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Thistle Maps: a thistle on a map pin. E_DX Rose colours. (MIT) -->
+  <title>Thistle Maps</title>
+  <rect x="8" y="8" width="240" height="240" rx="28" fill="#160c12"/>
+  <rect x="10" y="10" width="236" height="236" rx="26" fill="none" stroke="#4a2735" stroke-width="4"/>
+  <path d="M128 226 C128 226 60 158 60 108 A68 68 0 0 1 196 108 C196 158 128 226 128 226Z" fill="#c46b78"/>
+  <path d="M128 226 C128 226 60 158 60 108 A68 68 0 0 1 196 108 C196 158 128 226 128 226Z" fill="none" stroke="#e7a3ad" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M100 104 L84 62 L105 82 L111 54 L122 79 L128 50 L134 79 L145 54 L151 82 L172 62 L156 104Z" fill="#fff4f6" stroke="#fff4f6" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M99 106 H157 Q163 148 128 154 Q93 148 99 106Z" fill="#24131b" stroke="#fff4f6" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M110 119 l9 9 9 -9 9 9 9 -9 M117 135 l11 8 11 -8" fill="none" stroke="#8fd6a5" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

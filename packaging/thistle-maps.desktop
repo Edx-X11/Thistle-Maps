@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Thistle Maps
+GenericName=Maps
+Comment=A free map with no account and no adverts
+Exec=thistle-maps %u
+Icon=thistle-maps
+Terminal=false
+Categories=Maps;Geography;Utility;
+MimeType=x-scheme-handler/geo;
+Keywords=map;directions;navigation;route;places;bus;train;
+StartupWMClass=xyz.etworks.thistle.maps
