@@ -40,3 +40,21 @@ const inside = (r, x, y) => { let k = false; for (let i = 0, j = r.length - 1; i
 export const whose = (lat, lon) => AERIAL.find(a => a.area.some(r => inside(r, lon, lat)));
 const E = 20037508.342789244;
 export const tile = (a, z, x, y) => { const s = 2 * E / 2 ** z; return a.url.replace('{z}', z).replace('{x}', x).replace('{y}', y).replace('{-y}', 2 ** z - 1 - y).replace('{b}', [x * s - E, E - (y + 1) * s, (x + 1) * s - E, E - y * s].join(',')); };
+/** Everyone whose photos cover a spot, best first. Near borders there can be several. */
+export const allWhose = (lat, lon) => AERIAL.filter(a => a.area.some(r => inside(r, lon, lat)));
+const sore = new Map(); // servers that didn't answer, and when to try them again
+/** One square of photo from whoever has it, or null. Closer in than a server goes, its last square is enlarged. */
+export async function photo(z, x, y, signal) {
+  const n = 2 ** z, lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + .5) / n))) * 180 / Math.PI;
+  for (const a of allWhose(lat, (x + .5) / n * 360 - 180)) {
+    const s = sore.get(a.url); if (s && s.bad > 2 && Date.now() < s.until) continue; const k = Math.max(0, z - a.max), f = 2 ** k; if (k > 4) continue;
+    try {
+      const r = await fetch(tile(a, z - k, Math.floor(x / f), Math.floor(y / f)), { signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]), credentials: 'omit', referrerPolicy: 'strict-origin-when-cross-origin' });
+      if (!r.ok) { if (r.status >= 500) throw new Error('The server said ' + r.status); continue; } sore.delete(a.url); const b = await r.blob(); if (!/image/.test(b.type || 'image')) continue;
+      if (!k && b.size > 3000) return b.arrayBuffer(); const i = await createImageBitmap(b), c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d', { willReadFrequently: true }), w = i.width / f; g.imageSmoothingQuality = 'high'; g.drawImage(i, x % f * w, y % f * w, w, w, 0, 0, 256, 256); i.close();
+      if (b.size <= 3000) { const d = g.getImageData(0, 0, 256, 256).data; let plain = true; for (let j = 0; j < d.length && plain; j += 1020) plain = d[j + 3] < 9 || (d[j] > 250 && d[j + 1] > 250 && d[j + 2] > 250); if (plain) continue; } // white or see-through: past the edge of their photos
+      return await new Promise((ok, no) => c.toBlob(o => o ? o.arrayBuffer().then(ok, no) : no(new Error('No picture')), 'image/jpeg', .9));
+    } catch (e) { if (signal.aborted) throw e; const o = sore.get(a.url) || { bad: 0 }; sore.set(a.url, { bad: o.bad + 1, until: Date.now() + 3e5 }); }
+  }
+  return null;
+}
