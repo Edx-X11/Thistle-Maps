@@ -4,9 +4,9 @@ export const SERVERS = { tiles: 'https://tiles.openfreemap.org', search: 'https:
 export const server = k => (small.get('servers', {})[k] || SERVERS[k]).replace(/\/+$/, '');
 const last = {}, wait = ms => new Promise(r => setTimeout(r, ms));
 /** One question at a time for each service, a second or so apart: they're shared by everybody. */
-async function ask(k, path, gap, signal) {
+async function ask(k, path, gap, signal, base) {
   const t = Math.max(Date.now(), (last[k] || 0) + gap); last[k] = t; if (t > Date.now()) await wait(t - Date.now()); if (signal && signal.aborted) throw new DOMException('', 'AbortError');
-  let r; try { r = await fetch(server(k) + path, { signal, referrerPolicy: 'strict-origin-when-cross-origin', credentials: 'omit' }); } catch (e) { if (e.name === 'AbortError') throw e; throw new Error(navigator.onLine === false ? 'You\'re offline.' : `${new URL(server(k)).host} didn't answer. Try again in a moment.`); }
+  let r; try { r = await fetch((base || server(k)) + path, { signal, referrerPolicy: 'strict-origin-when-cross-origin', credentials: 'omit' }); } catch (e) { if (/^(Abort|Timeout)Error$/.test(e.name)) throw e; throw new Error(navigator.onLine === false ? 'You\'re offline.' : `${new URL(base || server(k)).host} didn't answer. Try again in a moment.`); }
   if (r.status === 429) throw new Error('That service is busy just now. Try again in a minute.');
   const j = await r.json().catch(() => null); if (!r.ok) { const e = new Error(j && (j.error || j.message) || `The service said ${r.status}.`); e.code = j && j.error_code; throw e; } return j;
 }
@@ -28,7 +28,13 @@ export const near = async (tags, at, km) => places(await ask('search', `/reverse
 // ---- what OpenStreetMap knows about places (Overpass)
 const TYPES = ['amenity', 'shop', 'tourism', 'leisure', 'historic', 'healthcare', 'craft', 'office', 'railway', 'highway', 'natural', 'emergency'];
 const spot = e => { const t = e.tags || {}, c = e.center || e, k = TYPES.find(x => t[x] && t[x] !== 'yes') || TYPES.find(x => t[x]), what = k ? kind(k, t[k]) : ''; return c.lat === undefined ? null : { lat: c.lat, lon: c.lon, name: t['name:en'] || t.name || t.brand || t.operator || what || 'Somewhere', kind: what, unnamed: !t.name, address: [[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:city'], t['addr:postcode']].filter(Boolean).join(', '), cc: t['addr:country'], osm: `${e.type}/${e.id}`, tags: t }; };
-const over = (body, signal) => { const stop = AbortSignal.timeout(20000); return ask('info', '?data=' + encodeURIComponent(body), 1000, signal ? AbortSignal.any([signal, stop]) : stop); };
+// Two free servers, both happy to be asked by apps. Whichever answered last is asked first.
+const INFO = [null, 'https://ovp.dresel.systems/api/interpreter']; let lucky = 0;
+async function over(body, signal) {
+  const own = small.get('servers', {}).info, order = own ? [null] : [INFO[lucky], INFO[1 - lucky]]; let err;
+  for (const base of order) { const stop = AbortSignal.timeout(own ? 25000 : 11000); try { const j = await ask('info', '?data=' + encodeURIComponent(body), 1000, signal ? AbortSignal.any([signal, stop]) : stop, base); if (!Array.isArray(j.elements)) throw new Error('That service gave an answer that made no sense.'); lucky = Math.max(0, INFO.indexOf(base)); return j; } catch (e) { if (signal && signal.aborted) throw e; err = e; } }
+  throw /^(Abort|Timeout)Error$/.test(err.name) ? new Error('That took too long. Try again in a moment.') : err;
+}
 /** Every place that fits one of these filters inside a box [west, south, east, north]. */
 export async function inBox(filters, b, signal) { const j = await over(`[out:json][timeout:15][bbox:${[b[1], b[0], b[3], b[2]].map(x => x.toFixed(3)).join(',')}];(${filters.map(f => `nwr${f};`).join('')});out center tags 250;`, signal); if (!j.elements.length && /timed out|runtime error/i.test(j.remark || '')) throw new Error('That was too much to look through. Zoom in and try again.'); const seen = new Set(); return j.elements.map(spot).filter(p => { if (!p) return false; const k = p.name + p.lat.toFixed(3) + p.lon.toFixed(3); if (!p.unnamed && seen.has(k)) return false; seen.add(k); return true; }); }
 /** More about one place, from its OpenStreetMap number such as "node/123". */
