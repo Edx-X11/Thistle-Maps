@@ -2,6 +2,8 @@
 import { small } from './db.js';
 export const SERVERS = { tiles: 'https://tiles.openfreemap.org', search: 'https://photon.komoot.io', route: 'https://valhalla1.openstreetmap.de', hills: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium', info: 'https://overpass.private.coffee/api/interpreter', photos: 'https://api.panoramax.xyz', transit: 'https://api.transitous.org', reviews: 'https://api.mangrove.reviews', weather: 'https://api.open-meteo.com', sat: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg' };
 export const server = k => (small.get('servers', {})[k] || SERVERS[k]).replace(/\/+$/, '');
+/** What went wrong, in words for people. Code trouble means a service sent something nobody expected. */
+export const plain = e => { const m = String(e && e.message || e || ''); if (globalThis.navigator && navigator.onLine === false) return 'You\'re offline.'; if (e && e.name === 'TimeoutError') return 'That took too long. Try again in a moment.'; if (/Failed to fetch|NetworkError|Load failed|fetch is aborted/i.test(m)) return 'That service didn\'t answer. Try again in a moment.'; if (/^(Type|Syntax|Range|Reference)Error$/.test(e && e.name)) { console.warn(e); return 'That service sent something Thistle Maps can\'t read. Try again later.'; } return m || 'That didn\'t work. Try again in a moment.'; };
 const last = {}, wait = ms => new Promise(r => setTimeout(r, ms));
 /** One question at a time for each service, a second or so apart: they're shared by everybody. */
 async function ask(k, path, gap, signal, base) {

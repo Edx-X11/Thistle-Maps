@@ -1,5 +1,5 @@
 name: Tests
-on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: }
+on: { push: { branches: [main, hunt] }, pull_request: {}, workflow_dispatch: }
 permissions: { contents: read }
 jobs:
   test:
@@ -13,3 +13,13 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: pictures, path: /tmp/maps }
+  rough:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.56 axe-core@4 >/dev/null && echo "NODE_PATH=/tmp/pw/node_modules" >> $GITHUB_ENV
+      - run: node tests/access.mjs
+        env: { AXE: /tmp/pw/x.js }
+      - if: always()
+        run: node tests/rough.mjs 60
