@@ -37,7 +37,7 @@ It runs in any modern browser, and installs from there as an app of its own.
 
 ## What it doesn't do
 
-There's no live traffic and no reviews. Free satellite pictures show fields and big buildings; they're only sharp close up in Austria, Belgium (Flanders), France, Luxembourg, the Netherlands, Spain, Switzerland, most of Germany and the US. Opening hours are there when someone has added them to OpenStreetMap. Bus and train times aren't in the directions. Map data comes from OpenStreetMap, which is superb in some places and thin in others. If something's wrong, you can [fix it there](https://www.openstreetmap.org/fixthemap) for everyone.
+There's no live traffic and no reviews. Free satellite pictures show fields and big buildings; they're only sharp close up in Austria, Belgium (Flanders), France, the Netherlands, Spain, Switzerland, most of Germany and the US. Opening hours are there when someone has added them to OpenStreetMap. Bus and train times aren't in the directions. Map data comes from OpenStreetMap, which is superb in some places and thin in others. If something's wrong, you can [fix it there](https://www.openstreetmap.org/fixthemap) for everyone.
 
 Don't rely on it alone in the hills: take a paper map and a compass.
 
