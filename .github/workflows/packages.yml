@@ -97,7 +97,7 @@ jobs:
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if 'iPhone' in d['name']][-1])")
           xcrun simctl boot $id; xcrun simctl bootstatus $id -b >/dev/null; xcrun simctl install $id "build/x/Build/Products/Release-iphonesimulator/Thistle Maps.app"
           SIMCTL_CHILD_THISTLE_MAPS_CHECK=1 xcrun simctl launch $id xyz.etworks.thistle.maps; f="$(xcrun simctl get_app_container $id xyz.etworks.thistle.maps data)/Documents/check.txt"; for i in $(seq 240); do sleep 1; if grep -q CHECK "$f" 2>/dev/null; then break; fi; done
-          cat "$f" || xcrun simctl spawn $id log show --last 5m --predicate 'process == "ThistleMaps" OR process == "Thistle Maps"' --style compact | tail -40; node tests/check.mjs "$f" ios
+          cat "$f" || xcrun simctl spawn $id log show --last 5m --predicate 'process == "ThistleMaps" OR process == "Thistle Maps"' --style compact | tail -40; for r in $(ls -t ~/Library/Logs/DiagnosticReports/*WebKit* 2>/dev/null | head -2); do echo "== $r"; tail -n +2 "$r" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('exception'),d.get('termination'),d.get('asi')); t=d['threads'][d.get('faultingThread',0)]; [print(d['usedImages'][f['imageIndex']].get('name'),f.get('symbol')) for f in t['frames'][:25]]"; done; node tests/check.mjs "$f" ios
       - uses: actions/upload-artifact@v4
         with: { name: iphone, path: dist, retention-days: 14 }
   android:

@@ -82,7 +82,7 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
         if let u = a.request.url { out(u) }
         return nil
     }
-    func webViewWebContentProcessDidTerminate(_ v: WKWebView) { ready = false; v.reload() }
+    func webViewWebContentProcessDidTerminate(_ v: WKWebView) { note("the page stopped and started again"); ready = false; v.reload() }
 
     // MARK: files
     func webView(_ v: WKWebView, navigationAction: WKNavigationAction, didBecome d: WKDownload) { d.delegate = self }
@@ -126,6 +126,7 @@ final class Page: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageH
             ready = true
             if let w = waiting { waiting = nil; open(w) }
             if ProcessInfo.processInfo.environment["THISTLE_MAPS_CHECK"] != nil { note("ready"); hear(["op": "check"]) }
+        case "note": note(b["text"] as? String ?? "")
         case "check":
             note("CHECK \(b["text"] as? String ?? "")")
             #if os(macOS)
