@@ -12,6 +12,7 @@
 
 - **Any kind of place, all on the map**: press Restaurants, Pharmacies or Cocktail bars, or type one of about 75 kinds ("sushi", "vet", "bookshop near me"). Nearest first, with opening hours and an Open now button.
 - **Satellite**, with sharper aerial photos where a country shares its own.
+- **Live buses, trains, trams and ferries** moving on the map, departures with delays at every stop, and directions by public transport, wherever [Transitous](https://transitous.org) has the timetables.
 - **Street photos** from [Panoramax](https://panoramax.fr), and one press to Google Street View when there aren't any.
 - **Search** for places and addresses, or paste coordinates, a Plus Code, an OS grid reference, or a link from Google Maps, Apple Maps or OpenStreetMap.
 - **Directions** on foot, by bike or by car, with stops on the way, a hill profile, and spoken turns as you go.
@@ -37,7 +38,7 @@ It runs in any modern browser, and installs from there as an app of its own.
 
 ## What it doesn't do
 
-There's no live traffic and no reviews. Free satellite pictures show fields and big buildings; they're only sharp close up in Austria, Belgium (Flanders), France, the Netherlands, Spain, Switzerland, most of Germany and the US. Opening hours are there when someone has added them to OpenStreetMap. Bus and train times aren't in the directions. Map data comes from OpenStreetMap, which is superb in some places and thin in others. If something's wrong, you can [fix it there](https://www.openstreetmap.org/fixthemap) for everyone.
+There's no live traffic. How busy places are and their reviews belong to Google, so those open in Google Maps. Free satellite pictures show fields and big buildings; they're only sharp close up in Austria, Belgium (Flanders), France, the Netherlands, Spain, Switzerland, most of Germany and the US. Opening hours are there when someone has added them to OpenStreetMap. Map data comes from OpenStreetMap, which is superb in some places and thin in others. If something's wrong, you can [fix it there](https://www.openstreetmap.org/fixthemap) for everyone.
 
 Don't rely on it alone in the hills: take a paper map and a compass.
 
@@ -61,6 +62,6 @@ After changing anything in `web`, run `node tools/build.mjs`, which packs the le
 
 ## Thanks
 
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Map tiles by [OpenFreeMap](https://openfreemap.org), in the [OpenMapTiles](https://openmaptiles.org/) layout. Search by [Photon](https://photon.komoot.io). Directions by [Valhalla](https://valhalla.github.io/valhalla/), run by [FOSSGIS](https://www.fossgis.de/). Kinds of place and opening hours by [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API), run by [Private.coffee](https://private.coffee) and [dresel.systems](https://ovp.dresel.systems). Satellite by [EOX](https://cloudless.eox.at), which is free for non-commercial use. Hills from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Please [support OpenFreeMap](https://openfreemap.org) and [OpenStreetMap](https://supporting.openstreetmap.org/) if you can.
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Map tiles by [OpenFreeMap](https://openfreemap.org), in the [OpenMapTiles](https://openmaptiles.org/) layout. Search by [Photon](https://photon.komoot.io). Directions by [Valhalla](https://valhalla.github.io/valhalla/), run by [FOSSGIS](https://www.fossgis.de/). Kinds of place and opening hours by [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API), run by [Private.coffee](https://private.coffee) and [dresel.systems](https://ovp.dresel.systems). Public transport by [Transitous](https://transitous.org/sources/), free for open-source, non-commercial apps. Satellite by [EOX](https://cloudless.eox.at), which is free for non-commercial use. Hills from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Please [support OpenFreeMap](https://openfreemap.org) and [OpenStreetMap](https://supporting.openstreetmap.org/) if you can.
 
 MIT licence, except `web/js/aerial.js`, which is adapted from the [Editor Layer Index](https://github.com/osmlab/editor-layer-index) and is [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). MapLibre GL JS has [its own](web/vendor/maplibre-LICENSE.txt).

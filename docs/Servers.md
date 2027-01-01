@@ -8,6 +8,8 @@ Some things can't be done on your device, so it asks free public services. Like 
 |---|---|---|
 | Move the map | [OpenFreeMap](https://openfreemap.org) | Which squares of map to draw |
 | Look for a kind of place, or open a place | [Overpass](https://overpass.private.coffee), run by Private.coffee, or [dresel.systems](https://ovp.dresel.systems) when that's busy | The kind, and the edges of the map to within 100 metres or so. For a place, its OpenStreetMap number |
+| Switch on live buses and trains, open a stop, or ask for a bus or train | [Transitous](https://transitous.org) | The edges of the map, the stop, or the two ends of your trip |
+| Press How busy it is | Google, in a new tab | The place's name and address |
 | Switch on satellite | [EOX](https://maps.eox.at), and the mapping office of the country you're looking at | Which squares to show |
 | Open street photos | [Panoramax](https://panoramax.fr) | The spot you picked |
 | Press Google Street View | Google, in a new tab | The spot you picked |
@@ -33,5 +35,6 @@ These are shared by everybody and mostly run on donations. Thistle Maps asks one
 - Directions: Valhalla
 - Kinds of place: Overpass
 - Street photos: Panoramax
+- Buses and trains: MOTIS
 - Satellite: any address with `{z}`, `{x}` and `{y}` in it, with your own key if it needs one
 - Hills: Terrarium tiles at `/{z}/{x}/{y}.png`
