@@ -12,7 +12,7 @@
 
 - **Any kind of place, all on the map**: press Restaurants, Pharmacies or Cocktail bars, or type one of about 75 kinds ("sushi", "vet", "bookshop near me"). Nearest first, with opening hours and an Open now button.
 - **Satellite**, with sharper aerial photos where a country shares its own.
-- **Live buses, trains, trams and ferries** moving on the map, departures with delays at every stop, and directions by public transport, wherever [Transitous](https://transitous.org) has the timetables.
+- **Live buses, trains, trams and ferries** moving on the map, departures with delays at every stop. Tap one to see its whole route, its next stop and every stop after, or follow it along. There are also directions by public transport, wherever [Transitous](https://transitous.org) has the timetables.
 - **Street photos** from [Panoramax](https://panoramax.fr), and one press to Google Street View when there aren't any.
 - **Search** for places and addresses, or paste coordinates, a Plus Code, an OS grid reference, or a link from Google Maps, Apple Maps or OpenStreetMap.
 - **Directions** on foot, by bike or by car, with stops on the way, a hill profile, and spoken turns as you go.
