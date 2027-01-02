@@ -125,6 +125,7 @@ jobs:
       - run: |
           if [ -n "$KEYSTORE" ]; then echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/k.jks"; export ANDROID_KEYSTORE="$RUNNER_TEMP/k.jks"; else unset ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS; echo "::notice::No signing key is set, so this build is signed with a throwaway one"; fi
           for try in 1 2 3; do gradle -q -p android assembleRelease && break; [ $try = 3 ] && exit 1; sleep 60; done; mkdir -p dist; cp android/app/build/outputs/apk/release/app-release.apk "dist/thistle-maps-$(cat VERSION)-android.apk"; ls -l dist
+          who="$("$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs dist/*.apk)"; echo "$who"; if [ -n "$KEYSTORE" ] && echo "$who" | grep -q "Android Debug"; then echo "::error::It isn't signed with the real key"; exit 1; fi
         env: { KEYSTORE: '${{ secrets.ANDROID_KEYSTORE_BASE64 }}', ANDROID_KEYSTORE_PASSWORD: '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}', ANDROID_KEY_ALIAS: '${{ secrets.ANDROID_KEY_ALIAS }}' }
       - uses: actions/upload-artifact@v4
         with: { name: android, path: dist, retention-days: 14 }
