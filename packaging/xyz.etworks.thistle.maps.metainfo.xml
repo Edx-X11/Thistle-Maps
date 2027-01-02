@@ -12,5 +12,5 @@
   <url type="bugtracker">https://github.com/Edx-X11/Thistle-Maps/issues</url>
   <provides><binary>thistle-maps</binary></provides>
   <content_rating type="oars-1.1"><content_attribute id="social-info">moderate</content_attribute></content_rating>
-  <releases><release version="0.1.0" date="2027-01-01"/></releases>
+  <releases><release version="0.1.1" date="2027-01-02"/><release version="0.1.0" date="2027-01-01"/></releases>
 </component>
