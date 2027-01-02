@@ -22,4 +22,4 @@ jobs:
       - run: node tests/access.mjs
         env: { AXE: /tmp/pw/x.js }
       - if: always()
-        run: node tests/rough.mjs 60
+        run: node tests/rough.mjs 40
