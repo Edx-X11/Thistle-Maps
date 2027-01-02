@@ -24,6 +24,7 @@
 - **Your places** in lists with notes. They stay on your device, and go in and out as GPX, KML or GeoJSON.
 - **Maps to take offline**, up to about the size of a city at a time.
 - **Measure** a walk or a field.
+- **Fares** where the operator publishes them, like in Paris. Where nobody does, a link to check, never a guess.
 - **Book a table or a room**: the place's own booking page if it has one, its phone number, or OpenTable with your time and numbers filled in. Then put it in your calendar.
 - **Thirty-three looks**, from Rose night to a classic map, a road atlas, high contrast, four Nordic ones and a few from code editors. You can mix your own, or have one by day and another by night. Hills and buildings in 3D if you like.
 - **Colour vision help**: say whether red and green, blue and yellow, or all colours are hard to tell apart, and every look moves the ones that matter apart. Buses, trams and trains get a letter, and good and bad news get a mark.

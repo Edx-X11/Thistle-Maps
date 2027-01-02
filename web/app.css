@@ -44,3 +44,4 @@ body.going #side,body.going #lens,body.going #sky{display:none}body.going #tools
  #tools{top:calc(120px + var(--t));right:10px;gap:6px}#tools button{width:42px;height:42px}#tools .z{display:none}#guess{margin-top:0}#side:has(#guess:not([hidden])) #chips{display:none}#lens{top:calc(166px + var(--t));left:10px;right:64px;max-width:none;max-height:26vh}.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{bottom:var(--sheet,0px)!important}.maplibregl-ctrl-bottom-left{margin-bottom:26px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cost{margin-left:8px;color:var(--bright)}.ticket{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:14px}
