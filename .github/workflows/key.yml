@@ -1,0 +1,16 @@
+name: Check the Android key
+# Opens the signing key in the secrets and says whether releases can use it. It shows only the key's public fingerprint
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  key:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - env: { KEY: '${{ secrets.ANDROID_KEYSTORE_BASE64 }}', PASS: '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}', ALIAS: '${{ secrets.ANDROID_KEY_ALIAS }}' }
+        run: |
+          for n in KEY PASS ALIAS; do [ -n "${!n}" ] || { echo "::error::Missing: $(case $n in KEY) echo ANDROID_KEYSTORE_BASE64;; PASS) echo ANDROID_KEYSTORE_PASSWORD;; *) echo ANDROID_KEY_ALIAS;; esac)"; no=1; }; done; [ -z "$no" ] || exit 1
+          printf '%s' "$KEY" | tr -d ' \n\r' | base64 -d > "$RUNNER_TEMP/k" || { echo "::error::ANDROID_KEYSTORE_BASE64 isn't whole. Paste it again."; exit 1; }
+          keytool -list -keystore "$RUNNER_TEMP/k" -storepass:env PASS -alias "$ALIAS" > "$RUNNER_TEMP/out" 2>&1 || { echo "::error::The key doesn't open with that password and alias. Paste them again."; exit 1; }
+          grep -i -A1 "fingerprint" "$RUNNER_TEMP/out"; echo "::notice::The Android key works. Releases can be updated from now on."
